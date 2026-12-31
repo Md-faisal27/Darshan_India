@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: darshan-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm run start:api
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: darshan
+      - key: WAYVOICE_SESSION_SECRET
+        generateValue: true
+      - key: WAYVOICE_DEMO_MODE
+        value: "false"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: NEXT_PUBLIC_PAYMENTS_ENABLED
+        value: "false"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
