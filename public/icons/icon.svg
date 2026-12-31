@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="WayVoice">
+  <rect width="192" height="192" rx="44" fill="#2B2F77"/>
+  <circle cx="96" cy="96" r="64" fill="#0F1020" fill-opacity="0.35"/>
+  <rect x="60" y="76" width="14" height="40" rx="7" fill="#F28C28"/>
+  <rect x="89" y="54" width="14" height="84" rx="7" fill="#F2F2F7"/>
+  <rect x="118" y="72" width="14" height="48" rx="7" fill="#F28C28"/>
+</svg>

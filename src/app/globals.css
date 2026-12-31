@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  /* Darshan Heritage Palette (Light Theme Only) */
+  --color-ivory: #faf6ee;
+  --color-sandstone: #efe4d2;
+  --color-maroon: #6b1e2e;
+  --color-teal: #1f4e4a;
+  --color-gold: #b08d57;
+  --color-espresso: #2b2118;
+  --color-espresso-muted: #5b4b3e;
+
+  --font-sans: var(--font-inter), var(--font-devanagari), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-devanagari), Georgia, serif;
+  --font-brand: var(--font-brand), var(--font-cormorant), Georgia, serif;
+  --font-devanagari: var(--font-devanagari), "Noto Serif Devanagari", Georgia, serif;
+
+  --radius-card: 0.75rem;
+  --shadow-soft: 0 8px 28px rgba(43, 33, 24, 0.06);
+  --shadow-lift: 0 12px 32px rgba(43, 33, 24, 0.09);
+}
+
+/* Light-only semantic tokens mapped strictly to the heritage palette */
+:root {
+  --wv-bg: #faf6ee;
+  --wv-surface: #efe4d2;
+  --wv-surface-elevated: #faf6ee;
+  --wv-border: rgba(176, 141, 87, 0.42);
+  --wv-border-strong: #b08d57;
+  --wv-text: #2b2118;
+  --wv-text-muted: #5b4b3e;
+  --wv-primary: #6b1e2e;
+  --wv-primary-fg: #faf6ee;
+  --wv-primary-text: #6b1e2e;
+  --wv-accent: #6b1e2e;
+  --wv-accent-hover: #571825;
+  --wv-accent-fg: #faf6ee;
+  --wv-teal: #1f4e4a;
+  --wv-teal-fg: #faf6ee;
+  --wv-gold: #b08d57;
+  --wv-success: #1f4e4a;
+  --wv-success-bg: rgba(31, 78, 74, 0.1);
+  --wv-error: #6b1e2e;
+  --wv-error-bg: rgba(107, 30, 46, 0.1);
+  --wv-warn: #5b4b3e;
+  --wv-warn-bg: rgba(176, 141, 87, 0.18);
+  --wv-shadow: 0 8px 28px rgba(43, 33, 24, 0.06);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--wv-bg);
+    color: var(--wv-text);
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--wv-bg);
+    color: var(--wv-text);
+    font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Elegant serif headings in Royal Maroon (inside @layer base so utilities override cleanly) */
+  h1,
+  h2 {
+    font-family: var(--font-cormorant), var(--font-devanagari), Georgia, serif;
+    color: var(--color-maroon);
+    letter-spacing: -0.01em;
+  }
+
+  /* Preserve natural proportions for Hindi / Devanagari */
+  :lang(hi) h1,
+  :lang(hi) h2 {
+    font-family: var(--font-devanagari), var(--font-cormorant), Georgia, serif;
+    letter-spacing: 0;
+  }
+
+  /* Visible WCAG AA focus indicators */
+  :focus-visible {
+    outline: 2.5px solid var(--color-maroon);
+    outline-offset: 2px;
+  }
+}
+
+.wv-display {
+  font-family: var(--font-cormorant), var(--font-devanagari), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+.wv-brand-wordmark {
+  font-family: var(--font-brand), var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+:lang(hi) .wv-display {
+  font-family: var(--font-devanagari), var(--font-cormorant), Georgia, serif;
+  letter-spacing: 0;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: var(--color-maroon);
+  color: var(--color-ivory);
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 10px;
+  transition: top 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Sandstone heritage cards with thin gold hairline & soft shadow */
+.wv-card {
+  background-color: var(--color-sandstone);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.wv-card-flat {
+  background-color: var(--color-sandstone);
+  border: 1px solid rgba(176, 141, 87, 0.38);
+  border-radius: 14px;
+}
+
+/* Primary Royal Maroon editorial panel (flat, no heavy gradients) */
+.wv-monument-card {
+  background-color: var(--color-maroon);
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  color: var(--color-ivory);
+  box-shadow: var(--shadow-soft);
+}
+.wv-monument-card h1,
+.wv-monument-card h2 {
+  color: var(--color-ivory);
+}
+
+/* Subtle jali geometric line pattern (pure SVG, Antique Gold at low opacity) */
+.wv-jali-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 2L46 24L24 46L2 24Z' fill='none' stroke='%23B08D57' stroke-opacity='0.14' stroke-width='0.9'/%3E%3Ccircle cx='24' cy='24' r='5' fill='none' stroke='%23B08D57' stroke-opacity='0.12' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.wv-btn-accent {
+  background-color: var(--color-maroon);
+  color: var(--color-ivory);
+  font-weight: 500;
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-maroon);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wv-btn-accent:hover:not(:disabled) {
+  background-color: #571825;
+  box-shadow: 0 6px 20px rgba(107, 30, 46, 0.16);
+}
+.wv-btn-accent:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.wv-btn-primary {
+  background-color: var(--color-teal);
+  color: var(--color-ivory);
+  font-weight: 500;
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-teal);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wv-btn-primary:hover:not(:disabled) {
+  background-color: #183d3a;
+}
+
+.wv-btn-secondary {
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+  border: 1px solid rgba(176, 141, 87, 0.65);
+  font-weight: 500;
+  min-height: 44px;
+  border-radius: 9999px;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wv-btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-maroon);
+  background-color: var(--color-sandstone);
+}
+
+.wv-transcript {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* Slow, calm animations */
+@keyframes wv-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  75% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+@keyframes wv-orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes wv-wave {
+  0%,
+  100% {
+    height: 10px;
+  }
+  50% {
+    height: 26px;
+  }
+}
+
+.wv-pulse-ring {
+  animation: wv-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.wv-orb-breathe {
+  animation: wv-orb-breathe 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.wv-wave-bar {
+  animation: wv-wave 1.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wv-pulse-ring,
+  .wv-orb-breathe,
+  .wv-wave-bar {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area padding for mobile PWAs */
+.safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}

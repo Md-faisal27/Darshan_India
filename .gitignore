@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+dist/
+tsconfig.tsbuildinfo
+
+# Environment & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Local fallback database & backups
+.data/
+
+# Scratch / temporary files
+scratch/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

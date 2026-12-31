@@ -1,0 +1,42 @@
+{
+  "name": "Darshan — Voice-First Travel Concierge",
+  "short_name": "Darshan",
+  "description": "Hands-free audio guide, live 6-language translator, and camera menu reader for Varanasi, Agra, and Jaipur.",
+  "start_url": "/app",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "categories": ["travel", "navigation", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/darshan-logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/darshan-logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start Voice Guide",
+      "short_name": "Guide",
+      "url": "/app/guide"
+    },
+    {
+      "name": "Live Translate",
+      "short_name": "Translate",
+      "url": "/app/translate"
+    },
+    {
+      "name": "Scan Menu",
+      "short_name": "Scan",
+      "url": "/app/scan"
+    }
+  ]
+}
