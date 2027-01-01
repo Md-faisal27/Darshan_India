@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
 import { Search } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -80,23 +79,6 @@ export default function FaqsPage() {
           </div>
 
           <FaqAccordion items={visible} />
-
-          <div className="wv-card-flat mt-8 flex flex-col items-center justify-between gap-4 p-6 text-center sm:flex-row sm:text-left">
-            <div>
-              <h2 className="text-lg font-semibold">Still have a question?</h2>
-              <p className="text-sm text-[var(--color-espresso-muted)]">
-                Send us an enquiry or review our Privacy &amp; Terms documentation.
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-2">
-              <Link href="/contact" className="wv-btn-accent inline-flex items-center px-5 text-sm">
-                Contact Us
-              </Link>
-              <Link href="/help" className="wv-btn-secondary inline-flex items-center px-5 text-sm">
-                Help Guide
-              </Link>
-            </div>
-          </div>
         </div>
       </main>
       <Footer showAdmin />
