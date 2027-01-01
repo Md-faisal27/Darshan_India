@@ -152,10 +152,12 @@ export default function TranslatePage() {
     if (mode !== "simple") return;
     const trimmed = text.trim();
     if (!trimmed) {
-      setTranslation("");
-      setDetectedLang(null);
-      setErrorMsg(null);
-      return;
+      const clearTimer = window.setTimeout(() => {
+        setTranslation("");
+        setDetectedLang(null);
+        setErrorMsg(null);
+      }, 0);
+      return () => window.clearTimeout(clearTimer);
     }
     if (skipNextAutoRef.current) {
       skipNextAutoRef.current = false;

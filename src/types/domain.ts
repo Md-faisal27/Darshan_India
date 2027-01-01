@@ -226,19 +226,6 @@ export interface MenuScanRecord {
   created_at: string;
 }
 
-export interface SavedItemRecord {
-  id: string;
-  user_id: string;
-  type: "landmark" | "dish";
-  ref_id: string;
-  title: string;
-  subtitle: string;
-  city_slug?: string;
-  note: string;
-  metadata?: Record<string, string | boolean | number | undefined>;
-  created_at: string;
-}
-
 export interface ReportRecord {
   id: string;
   interaction_id: string;
@@ -312,7 +299,6 @@ export interface WayVoiceDatabase {
   sessions: SessionRecord[];
   interactions: InteractionRecord[];
   menu_scans: MenuScanRecord[];
-  saved_items: SavedItemRecord[];
   reports: ReportRecord[];
   daily_visits?: DailyVisitRecord[];
   otp_challenges: { phone: string; code: string; expires_at: string }[];

@@ -92,25 +92,28 @@ export default function ExploreHomePage() {
 
   // Restore saved city or live GPS location only if the user previously chose one
   useEffect(() => {
-    const loc = user?.preferences.demo_location;
-    if (!loc) {
-      setHasActiveSelection(false);
-      setSelectedCitySlug("");
-      setNearby([]);
-      setClosestLandmark(null);
-      return;
-    }
-    setHasActiveSelection(true);
-    if (loc.label === "Live GPS position") {
-      setSelectedCitySlug("__gps__");
-      void fetchNearby(loc.lat, loc.lng, { radius: user?.preferences.radius_m });
-    } else if (loc.city_slug) {
-      setSelectedCitySlug(loc.city_slug);
-      void fetchNearby(loc.lat, loc.lng, {
-        radius: user?.preferences.radius_m,
-        citySlug: loc.city_slug,
-      });
-    }
+    const timer = window.setTimeout(() => {
+      const loc = user?.preferences.demo_location;
+      if (!loc) {
+        setHasActiveSelection(false);
+        setSelectedCitySlug("");
+        setNearby([]);
+        setClosestLandmark(null);
+        return;
+      }
+      setHasActiveSelection(true);
+      if (loc.label === "Live GPS position") {
+        setSelectedCitySlug("__gps__");
+        void fetchNearby(loc.lat, loc.lng, { radius: user?.preferences.radius_m });
+      } else if (loc.city_slug) {
+        setSelectedCitySlug(loc.city_slug);
+        void fetchNearby(loc.lat, loc.lng, {
+          radius: user?.preferences.radius_m,
+          citySlug: loc.city_slug,
+        });
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [user?.preferences.demo_location, user?.preferences.radius_m, fetchNearby]);
 
   useEffect(() => {

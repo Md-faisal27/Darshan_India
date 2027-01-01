@@ -87,7 +87,6 @@ export const jsonRepository: DataRepository = {
       menu_scans: db.menu_scans.filter((m) => interactionIds.has(m.interaction_id)),
       passes: db.passes.filter((p) => p.user_id === userId),
       orders: db.orders.filter((o) => o.user_id === userId),
-      saved_items: db.saved_items.filter((s) => s.user_id === userId),
       reports: db.reports.filter(
         (r) => r.user_id === userId || interactionIds.has(r.interaction_id)
       ),
@@ -110,7 +109,6 @@ export const jsonRepository: DataRepository = {
       draft.sessions = draft.sessions.filter((s) => s.user_id !== user.id);
       const sessionsDeleted = beforeSessions - draft.sessions.length;
 
-      let savedDeleted = 0;
       let passesDeleted = 0;
       let ordersDeleted = 0;
       let reportsDeleted = 0;
@@ -118,10 +116,6 @@ export const jsonRepository: DataRepository = {
       let userDeleted = false;
 
       if (scope === "all" || scope === "account") {
-        const beforeSaved = draft.saved_items.length;
-        draft.saved_items = draft.saved_items.filter((s) => s.user_id !== user.id);
-        savedDeleted = beforeSaved - draft.saved_items.length;
-
         const beforeReports = draft.reports.length;
         draft.reports = draft.reports.filter(
           (r) => r.user_id !== user.id && !userInteractionIds.has(r.interaction_id)
@@ -154,7 +148,6 @@ export const jsonRepository: DataRepository = {
         interactions_deleted: userInteractionIds.size,
         menu_scans_deleted: menuScansDeleted,
         sessions_deleted: sessionsDeleted,
-        saved_deleted: savedDeleted,
         passes_deleted: passesDeleted,
         orders_deleted: ordersDeleted,
         reports_deleted: reportsDeleted,

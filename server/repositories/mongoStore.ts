@@ -18,7 +18,6 @@ import {
   PassModel,
   PassProductModel,
   ReportModel,
-  SavedItemModel,
   SessionModel,
   UserModel,
   type LandmarkDoc,
@@ -132,14 +131,13 @@ export const mongoRepository: DataRepository = {
       .sort({ created_at: -1 })
       .lean();
     const interactionIds = interactionsRaw.map((i) => i.id);
-    const [sessions, menu_scans, passes, orders, saved_items, reports] = await Promise.all([
+    const [sessions, menu_scans, passes, orders, reports] = await Promise.all([
       SessionModel.find({ user_id: userId }).lean(),
       interactionIds.length
         ? MenuScanModel.find({ interaction_id: { $in: interactionIds } }).lean<MenuScanRecord[]>()
         : Promise.resolve<MenuScanRecord[]>([]),
       PassModel.find({ user_id: userId }).lean(),
       OrderModel.find({ user_id: userId }).lean(),
-      SavedItemModel.find({ user_id: userId }).lean(),
       ReportModel.find({
         $or: [
           { user_id: userId },
@@ -153,7 +151,6 @@ export const mongoRepository: DataRepository = {
       menu_scans: menu_scans.map(stripMongoId),
       passes: passes.map(stripMongoId),
       orders: orders.map(stripMongoId),
-      saved_items: saved_items.map(stripMongoId),
       reports: reports.map(stripMongoId),
     };
   },
@@ -173,23 +170,18 @@ export const mongoRepository: DataRepository = {
       SessionModel.deleteMany({ user_id: user.id }),
     ]);
 
-    let savedDeleted = 0;
     let reportsDeleted = 0;
     let passesDeleted = 0;
     let ordersDeleted = 0;
     let userDeleted = false;
 
     if (scope === "all" || scope === "account") {
-      const [savDel, repDel] = await Promise.all([
-        SavedItemModel.deleteMany({ user_id: user.id }),
-        ReportModel.deleteMany({
-          $or: [
-            { user_id: user.id },
-            ...(interactionIds.length ? [{ interaction_id: { $in: interactionIds } }] : []),
-          ],
-        }),
-      ]);
-      savedDeleted = savDel.deletedCount ?? 0;
+      const repDel = await ReportModel.deleteMany({
+        $or: [
+          { user_id: user.id },
+          ...(interactionIds.length ? [{ interaction_id: { $in: interactionIds } }] : []),
+        ],
+      });
       reportsDeleted = repDel.deletedCount ?? 0;
     }
 
@@ -209,7 +201,6 @@ export const mongoRepository: DataRepository = {
       interactions_deleted: intDel.deletedCount ?? 0,
       menu_scans_deleted: scanDel.deletedCount ?? 0,
       sessions_deleted: sessDel.deletedCount ?? 0,
-      saved_deleted: savedDeleted,
       passes_deleted: passesDeleted,
       orders_deleted: ordersDeleted,
       reports_deleted: reportsDeleted,

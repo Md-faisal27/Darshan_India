@@ -122,7 +122,6 @@ function buildSeedDatabase(): WayVoiceDatabase {
     sessions: [],
     interactions: [],
     menu_scans: [],
-    saved_items: [],
     reports: [],
     daily_visits: [],
     otp_challenges: [],

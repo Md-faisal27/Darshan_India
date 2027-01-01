@@ -139,6 +139,7 @@ function LoginContent() {
       setError(OAUTH_ERROR_MESSAGES.google_not_configured);
       return;
     }
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Full browser navigation is required to initiate server-side Google OAuth 2.0.
     window.location.href = `/api/v1/auth/google?next=${encodeURIComponent(nextPath)}`;
   };
 

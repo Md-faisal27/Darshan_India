@@ -228,8 +228,13 @@ export default function AdminPage() {
   }, [isAuthorized, refreshSession, user?.role]);
 
   useEffect(() => {
-    void loadData();
-    return () => stopSpeaking();
+    const timer = window.setTimeout(() => {
+      void loadData();
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      stopSpeaking();
+    };
   }, [loadData]);
 
   useEffect(() => {
@@ -246,14 +251,26 @@ export default function AdminPage() {
   // Load all 28 Indian states & 8 UTs when opening Add City modal
   useEffect(() => {
     if (!cityModalOpen || indiaStates.length > 0 || loadingStates) return;
-    setLoadingStates(true);
-    fetch("/api/v1/geo/india/states")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { states?: IndiaStateOption[] } | null) => {
-        if (d?.states) setIndiaStates(d.states);
-      })
-      .catch(() => showToast("Could not load Indian states list.", "error"))
-      .finally(() => setLoadingStates(false));
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (!active) return;
+      setLoadingStates(true);
+      fetch("/api/v1/geo/india/states")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: { states?: IndiaStateOption[] } | null) => {
+          if (active && d?.states) setIndiaStates(d.states);
+        })
+        .catch(() => {
+          if (active) showToast("Could not load Indian states list.", "error");
+        })
+        .finally(() => {
+          if (active) setLoadingStates(false);
+        });
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [cityModalOpen, indiaStates.length, loadingStates, showToast]);
 
   const handleSelectIndiaState = async (code: string) => {

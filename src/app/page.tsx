@@ -108,7 +108,8 @@ export default function LandingPage() {
     params.delete("play");
     const nextSearch = params.toString();
     window.history.replaceState(null, "", nextSearch ? `/?${nextSearch}` : "/");
-    startDemo();
+    const timer = window.setTimeout(() => startDemo(), 0);
+    return () => window.clearTimeout(timer);
   }, [loadingSession, isSignedIn, startDemo]);
 
   const handleToggleDemo = () => {

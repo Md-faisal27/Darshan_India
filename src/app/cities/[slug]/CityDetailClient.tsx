@@ -20,19 +20,21 @@ export function CityDetailClient({ initialCity, initialLandmarks }: CityDetailCl
   const { user, lang, speechRate, updatePreferences, showToast } = useApp();
   const isSignedIn = Boolean(user && user.role !== "guest");
 
-  const [city, setCity] = useState<City>(initialCity);
-  const [landmarks, setLandmarks] = useState<Landmark[]>(initialLandmarks);
-  const [categoryFilter, setCategoryFilter] = useState("all");
+  const city = initialCity;
+  const landmarks = initialLandmarks;
+  const [filterSelection, setFilterSelection] = useState<{ slug: string; category: string }>({
+    slug: initialCity.slug,
+    category: "all",
+  });
   const [playingId, setPlayingId] = useState<string | null>(null);
 
   useEffect(() => {
-    setCity(initialCity);
-    setLandmarks(initialLandmarks);
-    setCategoryFilter("all");
     return () => stopSpeaking();
-  }, [initialCity, initialLandmarks]);
+  }, [initialCity.slug]);
 
   const slug = city.slug;
+  const categoryFilter = filterSelection.slug === slug ? filterSelection.category : "all";
+  const setCategoryFilter = (category: string) => setFilterSelection({ slug, category });
   const categories = ["all", ...Array.from(new Set(landmarks.map((l) => l.category)))];
   const visible =
     categoryFilter === "all" ? landmarks : landmarks.filter((l) => l.category === categoryFilter);

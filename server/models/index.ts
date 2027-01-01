@@ -21,7 +21,6 @@ import type {
   PassProduct,
   PassRecord,
   ReportRecord,
-  SavedItemRecord,
   SessionRecord,
   UserRecord,
 } from "@/types/domain";
@@ -265,22 +264,6 @@ const MenuScanSchema = new Schema<MenuScanRecord>(
     items: { type: Schema.Types.Mixed, default: [] },
     warnings: { type: [String], default: [] },
     prompt_injection_blocked: { type: Boolean, default: false },
-    created_at: { type: String, required: true },
-  },
-  BaseSchemaOptions
-);
-
-const SavedItemSchema = new Schema<SavedItemRecord>(
-  {
-    id: { type: String, required: true, unique: true },
-    user_id: { type: String, required: true, index: true },
-    type: { type: String, enum: ["landmark", "dish"], required: true },
-    ref_id: { type: String, required: true },
-    title: { type: String, required: true },
-    subtitle: { type: String, required: true },
-    city_slug: { type: String, default: undefined },
-    note: { type: String, default: "" },
-    metadata: { type: Schema.Types.Mixed, default: undefined },
     created_at: { type: String, required: true },
   },
   BaseSchemaOptions
@@ -560,7 +543,6 @@ export const PassModel = getOrCreateModel<PassRecord>("Pass", PassSchema);
 export const SessionModel = getOrCreateModel<SessionRecord>("Session", SessionSchema);
 export const InteractionModel = getOrCreateModel<InteractionRecord>("Interaction", InteractionSchema);
 export const MenuScanModel = getOrCreateModel<MenuScanRecord>("MenuScan", MenuScanSchema);
-export const SavedItemModel = getOrCreateModel<SavedItemRecord>("SavedItem", SavedItemSchema);
 export const ReportModel = getOrCreateModel<ReportRecord>("Report", ReportSchema);
 export const DailyVisitModel = getOrCreateModel<DailyVisitRecord>("DailyVisit", DailyVisitSchema);
 export const SiteContentModel = getOrCreateModel<SiteContent>("SiteContent", SiteContentSchema);

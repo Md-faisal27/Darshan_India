@@ -148,7 +148,9 @@ export default function CareersPage() {
                         </span>
                         <span className="inline-flex items-center gap-1 capitalize text-[var(--color-espresso-muted)]">
                           <MapPin className="h-3.5 w-3.5 text-[var(--color-gold)]" aria-hidden="true" />
-                          {job.location} ({job.work_mode})
+                          {job.location.toLowerCase().includes(job.work_mode.toLowerCase())
+                            ? job.location
+                            : `${job.location} (${job.work_mode})`}
                         </span>
                       </div>
                       <h2 className="mt-2.5 text-2xl font-semibold text-[var(--color-maroon)]">

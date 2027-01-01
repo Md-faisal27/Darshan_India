@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { PassRecord, UILanguage, UserPreferences, UserRole } from "@/types/domain";
 import { t as translateKey } from "@/lib/i18n";
@@ -86,7 +86,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     google_oauth: false,
   });
   const [loadingSession, setLoadingSession] = useState(true);
-  const [signingOut, setSigningOut] = useState(false);
+  const [signingOutState, setSigningOut] = useState(false);
+  const signingOut =
+    signingOutState &&
+    Boolean(pathname && (pathname.startsWith("/app") || pathname.startsWith("/admin")));
   const lastRefreshRef = useRef(0);
   const logoutInFlightRef = useRef<Promise<void> | null>(null);
   const [theme] = useState<"dark" | "light">("light");
@@ -94,7 +97,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [paywallReason, setPaywallReason] = useState("");
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [isOffline, setIsOffline] = useState(false);
+  const isOffline = useSyncExternalStore(
+    (onStoreChange) => {
+      if (typeof window === "undefined") return () => undefined;
+      window.addEventListener("online", onStoreChange);
+      window.addEventListener("offline", onStoreChange);
+      return () => {
+        window.removeEventListener("online", onStoreChange);
+        window.removeEventListener("offline", onStoreChange);
+      };
+    },
+    () => (typeof navigator !== "undefined" ? !navigator.onLine : false),
+    () => false
+  );
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((item) => item.id !== id));
@@ -143,15 +158,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshSession();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void refreshSession();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [refreshSession]);
-
-  // Reset post-logout redirect guard once outside protected routes
-  useEffect(() => {
-    if (signingOut && pathname && !pathname.startsWith("/app") && !pathname.startsWith("/admin")) {
-      setSigningOut(false);
-    }
-  }, [pathname, signingOut]);
 
   // Keep landing page and other tabs in sync when session changes (sign out / bfcache / tab focus)
   useEffect(() => {
@@ -188,18 +203,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     root.lang = lang;
   }, [lang]);
 
-  // Register PWA service worker & online/offline listeners
+  // Register PWA service worker & online/offline toast notifications
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setIsOffline(!navigator.onLine);
-    const goOnline = () => {
-      setIsOffline(false);
-      showToast("Back online", "success");
-    };
-    const goOffline = () => {
-      setIsOffline(true);
+    const goOnline = () => showToast("Back online", "success");
+    const goOffline = () =>
       showToast("You're offline — downloaded city packs stay available.", "info");
-    };
     window.addEventListener("online", goOnline);
     window.addEventListener("offline", goOffline);
 
@@ -326,6 +335,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     logoutInFlightRef.current = reqPromise;
 
     router.replace("/");
+    window.setTimeout(() => setSigningOut(false), 600);
   }, [broadcastAuthSync, lang, router, showToast]);
 
   const tr = useCallback((key: string) => translateKey(lang, key), [lang]);

@@ -80,8 +80,28 @@ function AccountContent() {
   }, []);
 
   useEffect(() => {
-    void loadBilling();
-  }, [loadBilling]);
+    if (!PAYMENTS_ENABLED) return;
+    let active = true;
+    Promise.all([
+      fetch("/api/v1/passes/active").then((r) => (r.ok ? r.json() : null)),
+      fetch("/api/v1/orders").then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([pd, od]: [
+        { passes: PassRecord[]; remaining_label: string | null } | null,
+        { orders: OrderRecord[] } | null,
+      ]) => {
+        if (!active) return;
+        if (pd) {
+          setPasses(pd.passes);
+          setRemainingLabel(pd.remaining_label);
+        }
+        if (od) setOrders(od.orders);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleActivatePass = async (passId: string) => {
     const res = await fetch(`/api/v1/passes/${passId}/activate`, { method: "POST" });

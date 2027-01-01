@@ -13,7 +13,6 @@ import type {
   PassProductCode,
   PassRecord,
   ReportRecord,
-  SavedItemRecord,
   SessionRecord,
   UserPreferences,
   UserRecord,
@@ -64,7 +63,6 @@ export interface DeleteDataCounts {
   interactions_deleted: number;
   menu_scans_deleted: number;
   sessions_deleted: number;
-  saved_deleted: number;
   passes_deleted: number;
   orders_deleted: number;
   reports_deleted: number;
@@ -77,7 +75,6 @@ export interface UserExportData {
   menu_scans: MenuScanRecord[];
   passes: PassRecord[];
   orders: OrderRecord[];
-  saved_items: SavedItemRecord[];
   reports: ReportRecord[];
 }
 

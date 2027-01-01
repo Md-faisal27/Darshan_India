@@ -97,26 +97,30 @@ function ConciergeContent() {
     }
   }, [entries.length]);
 
+  const demoLocation = user?.preferences.demo_location;
+  const userRadiusM = user?.preferences.radius_m ?? 60;
+
   const loadNearby = useCallback(async () => {
-    const loc = user?.preferences.demo_location;
-    if (!loc) {
+    if (!demoLocation) {
       setNearby([]);
       setActiveLandmark(null);
       return;
     }
     try {
       const qs = new URLSearchParams({
-        lat: String(loc.lat),
-        lng: String(loc.lng),
-        radius: String(user?.preferences.radius_m ?? 60),
-        ...(loc.label !== "Live GPS position" && loc.city_slug ? { maxDistance: "50000" } : {}),
+        lat: String(demoLocation.lat),
+        lng: String(demoLocation.lng),
+        radius: String(userRadiusM),
+        ...(demoLocation.label !== "Live GPS position" && demoLocation.city_slug
+          ? { maxDistance: "50000" }
+          : {}),
       });
       const res = await fetch(`/api/v1/landmarks/nearby?${qs.toString()}`);
       if (!res.ok) return;
       const data = (await res.json()) as { landmarks: NearbyLandmark[] };
       const list =
-        loc.label !== "Live GPS position" && loc.city_slug
-          ? data.landmarks.filter((l) => l.city_slug === loc.city_slug)
+        demoLocation.label !== "Live GPS position" && demoLocation.city_slug
+          ? data.landmarks.filter((l) => l.city_slug === demoLocation.city_slug)
           : data.landmarks;
       setNearby(list);
 
@@ -139,11 +143,14 @@ function ConciergeContent() {
     } catch {
       // handled gracefully in UI
     }
-  }, [user?.preferences.demo_location, user?.preferences.radius_m, explicitLandmarkId, quietMode]);
+  }, [demoLocation, userRadiusM, explicitLandmarkId, quietMode]);
 
   useEffect(() => {
-    void loadNearby();
+    const timer = window.setTimeout(() => {
+      void loadNearby();
+    }, 0);
     return () => {
+      window.clearTimeout(timer);
       stopSpeaking();
       stopListenRef.current?.();
     };
@@ -233,7 +240,6 @@ function ConciergeContent() {
       setMicState("thinking");
       triggerHaptic(12);
 
-      const loc = user?.preferences.demo_location;
       try {
         const res = await fetch("/api/v1/concierge/ask", {
           method: "POST",
@@ -241,8 +247,8 @@ function ConciergeContent() {
           body: JSON.stringify({
             input: { type: source, text: cleaned },
             context: {
-              lat: loc?.lat,
-              lng: loc?.lng,
+              lat: demoLocation?.lat,
+              lng: demoLocation?.lng,
               landmark_id: activeLandmark?.id ?? null,
             },
             language: lang,
@@ -291,7 +297,7 @@ function ConciergeContent() {
         setErrorMsg("Network hiccup while answering. Tap to retry.");
       }
     },
-    [activeLandmark?.id, lang, openPaywall, refreshSession, speakResponse, user?.preferences.demo_location]
+    [activeLandmark, demoLocation, lang, openPaywall, refreshSession, speakResponse]
   );
 
   const handleMicToggle = () => {
