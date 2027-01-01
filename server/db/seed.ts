@@ -6,6 +6,7 @@ import { INITIAL_PASS_PRODUCTS } from "@/data/products";
 import { todayIsoDate } from "@/lib/passes";
 import { defaultPreferences } from "@/lib/store";
 import { hashPassword } from "../lib/passwords";
+import { seedCmsMongoIfNeeded } from "../repositories/cmsStore";
 import { connectMongo, disconnectMongo } from "./mongo";
 import {
   CityModel,
@@ -115,6 +116,8 @@ export async function seedMongoIfNeeded(forceUpsertCatalog = false): Promise<voi
       );
     }
   }
+
+  await seedCmsMongoIfNeeded();
 }
 
 // Standalone CLI execution: `npm run db:seed`

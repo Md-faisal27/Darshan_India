@@ -13,6 +13,8 @@ import { catalogRouter } from "./routes/catalog";
 import { conciergeRouter } from "./routes/concierge";
 import { commerceRouter, handleRazorpayWebhook } from "./routes/commerce";
 import { adminRouter } from "./routes/admin";
+import { cmsRouter } from "./routes/cms";
+import { adminCmsRouter } from "./routes/adminCms";
 import { sendApiError } from "./lib/http";
 
 const PORT = Number(process.env.PORT || process.env.API_PORT || 4000);
@@ -126,6 +128,8 @@ app.get("/api/v1/health", (_req, res) => {
 // Modular API routers
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/me", meRouter);
+app.use("/api/v1/cms", cmsRouter);
+app.use("/api/v1/admin/cms", adminCmsRouter);
 app.use("/api/v1", catalogRouter);
 app.use("/api/v1", conciergeRouter);
 app.use("/api/v1", commerceRouter);
@@ -142,7 +146,7 @@ app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
   if (err instanceof multer.MulterError) {
     const msg =
       err.code === "LIMIT_FILE_SIZE"
-        ? "Image exceeds the 5 MB upload limit."
+        ? "File exceeds the maximum upload size limit."
         : "Invalid file upload.";
     sendApiError(res, "INVALID_INPUT", msg, 400);
     return;

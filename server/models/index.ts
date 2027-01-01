@@ -1,5 +1,17 @@
 import mongoose, { Schema, type Model } from "mongoose";
 import type {
+  BlogPost,
+  CareerOpening,
+  ContactEnquiry,
+  FaqItem,
+  JobApplication,
+  MediaAsset,
+  PartnerItem,
+  ServiceItem,
+  SiteContent,
+  TestimonialItem,
+} from "@/types/cms";
+import type {
   City,
   DailyVisitRecord,
   InteractionRecord,
@@ -304,6 +316,237 @@ const DailyVisitSchema = new Schema<DailyVisitRecord>(
   BaseSchemaOptions
 );
 
+const SiteContentSchema = new Schema<SiteContent>(
+  {
+    key: { type: String, required: true, unique: true, default: "default" },
+    company_name: { type: String, required: true },
+    tagline: { type: String, default: "" },
+    home_hero_title: { type: String, required: true },
+    home_hero_subtitle: { type: String, default: "" },
+    home_hero_banner_url: { type: String, default: "" },
+    home_hero_video_url: { type: String, default: "" },
+    home_cta_primary_label: { type: String, default: "Explore" },
+    home_cta_secondary_label: { type: String, default: "Play 20s demo" },
+    home_vision_title: { type: String, default: "" },
+    home_vision_body: { type: String, default: "" },
+    home_usps: { type: Schema.Types.Mixed, default: [] },
+    about_hero_title: { type: String, default: "About Darshan" },
+    about_hero_subtitle: { type: String, default: "" },
+    about_banner_url: { type: String, default: "" },
+    about_video_url: { type: String, default: "" },
+    about_background: { type: String, default: "" },
+    about_mission: { type: String, default: "" },
+    about_vision: { type: String, default: "" },
+    about_team: { type: Schema.Types.Mixed, default: [] },
+    about_milestones: { type: Schema.Types.Mixed, default: [] },
+    about_achievements: { type: Schema.Types.Mixed, default: [] },
+    services_hero_title: { type: String, default: "Services & Products" },
+    services_hero_subtitle: { type: String, default: "" },
+    blog_hero_title: { type: String, default: "Blog & Insights" },
+    blog_hero_subtitle: { type: String, default: "" },
+    careers_hero_title: { type: String, default: "Careers" },
+    careers_hero_subtitle: { type: String, default: "" },
+    careers_perks: { type: [String], default: [] },
+    partners_hero_title: { type: String, default: "Clients & Partners" },
+    partners_hero_subtitle: { type: String, default: "" },
+    testimonials_hero_title: { type: String, default: "Testimonials & Reviews" },
+    testimonials_hero_subtitle: { type: String, default: "" },
+    faqs_hero_title: { type: String, default: "Frequently Asked Questions" },
+    faqs_hero_subtitle: { type: String, default: "" },
+    contact_hero_title: { type: String, default: "Contact Us" },
+    contact_hero_subtitle: { type: String, default: "" },
+    contact_email: { type: String, default: "" },
+    contact_phone: { type: String, default: "" },
+    contact_address: { type: String, default: "" },
+    contact_hours: { type: String, default: "" },
+    contact_map_url: { type: String, default: "" },
+    social_links: { type: Schema.Types.Mixed, default: {} },
+    legal_effective_date: { type: String, default: "" },
+    privacy_sections: { type: Schema.Types.Mixed, default: [] },
+    terms_sections: { type: Schema.Types.Mixed, default: [] },
+    updated_at: { type: String, required: true },
+    updated_by: { type: String, default: "" },
+  },
+  BaseSchemaOptions
+);
+
+const ServiceItemSchema = new Schema<ServiceItem>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    slug: { type: String, required: true, unique: true, index: true },
+    kind: { type: String, enum: ["service", "product", "solution"], default: "service" },
+    title: { type: String, required: true },
+    subtitle: { type: String, default: "" },
+    description: { type: String, required: true },
+    features: { type: [String], default: [] },
+    price_label: { type: String, default: "" },
+    badge: { type: String, default: "" },
+    image_url: { type: String, default: "" },
+    video_url: { type: String, default: "" },
+    cta_label: { type: String, default: "Learn more" },
+    cta_href: { type: String, default: "/contact" },
+    sort_order: { type: Number, default: 10, index: true },
+    is_published: { type: Boolean, default: true, index: true },
+    updated_at: { type: String, required: true },
+  },
+  BaseSchemaOptions
+);
+
+const BlogPostSchema = new Schema<BlogPost>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    slug: { type: String, required: true, unique: true, index: true },
+    title: { type: String, required: true },
+    excerpt: { type: String, required: true },
+    body: { type: String, required: true },
+    category: { type: String, default: "Company News", index: true },
+    author_name: { type: String, default: "Darshan Editorial" },
+    author_role: { type: String, default: "Editorial Team" },
+    cover_image_url: { type: String, default: "" },
+    video_url: { type: String, default: "" },
+    tags: { type: [String], default: [] },
+    reading_minutes: { type: Number, default: 2 },
+    is_featured: { type: Boolean, default: false },
+    is_published: { type: Boolean, default: true, index: true },
+    published_at: { type: String, required: true, index: true },
+    updated_at: { type: String, required: true },
+  },
+  BaseSchemaOptions
+);
+
+const CareerOpeningSchema = new Schema<CareerOpening>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    title: { type: String, required: true },
+    department: { type: String, default: "General", index: true },
+    location: { type: String, default: "India" },
+    work_mode: { type: String, enum: ["onsite", "hybrid", "remote"], default: "hybrid" },
+    employment_type: {
+      type: String,
+      enum: ["full-time", "part-time", "internship", "contract"],
+      default: "full-time",
+      index: true,
+    },
+    compensation: { type: String, default: "Competitive" },
+    summary: { type: String, required: true },
+    responsibilities: { type: [String], default: [] },
+    requirements: { type: [String], default: [] },
+    is_published: { type: Boolean, default: true, index: true },
+    created_at: { type: String, required: true },
+    updated_at: { type: String, required: true },
+  },
+  BaseSchemaOptions
+);
+
+const JobApplicationSchema = new Schema<JobApplication>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    job_id: { type: String, required: true, index: true },
+    job_title: { type: String, required: true },
+    full_name: { type: String, required: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
+    phone: { type: String, required: true },
+    portfolio_url: { type: String, default: "" },
+    experience_years: { type: String, default: "" },
+    cover_letter: { type: String, required: true },
+    status: {
+      type: String,
+      enum: ["new", "reviewing", "shortlisted", "rejected", "hired"],
+      default: "new",
+      index: true,
+    },
+    notes: { type: String, default: "" },
+    created_at: { type: String, required: true, index: true },
+  },
+  BaseSchemaOptions
+);
+
+const ContactEnquirySchema = new Schema<ContactEnquiry>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    name: { type: String, required: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
+    phone: { type: String, default: "" },
+    subject: { type: String, required: true },
+    message: { type: String, required: true },
+    status: {
+      type: String,
+      enum: ["new", "in_progress", "resolved", "archived"],
+      default: "new",
+      index: true,
+    },
+    notes: { type: String, default: "" },
+    created_at: { type: String, required: true, index: true },
+  },
+  BaseSchemaOptions
+);
+
+const PartnerItemSchema = new Schema<PartnerItem>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    name: { type: String, required: true },
+    kind: { type: String, enum: ["client", "partner", "alliance"], default: "partner", index: true },
+    category: { type: String, default: "Partner" },
+    logo_url: { type: String, default: "" },
+    description: { type: String, default: "" },
+    website_url: { type: String, default: "" },
+    is_featured: { type: Boolean, default: false },
+    sort_order: { type: Number, default: 10, index: true },
+    is_published: { type: Boolean, default: true, index: true },
+    updated_at: { type: String, required: true },
+  },
+  BaseSchemaOptions
+);
+
+const TestimonialItemSchema = new Schema<TestimonialItem>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    author_name: { type: String, required: true },
+    author_role: { type: String, default: "" },
+    company: { type: String, default: "" },
+    city: { type: String, default: "" },
+    rating: { type: Number, min: 1, max: 5, default: 5 },
+    quote: { type: String, required: true },
+    story_title: { type: String, default: "" },
+    avatar_url: { type: String, default: "" },
+    is_featured: { type: Boolean, default: false },
+    sort_order: { type: Number, default: 10, index: true },
+    is_published: { type: Boolean, default: true, index: true },
+    created_at: { type: String, required: true },
+  },
+  BaseSchemaOptions
+);
+
+const FaqItemSchema = new Schema<FaqItem>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    question: { type: String, required: true },
+    answer: { type: String, required: true },
+    category: { type: String, default: "General", index: true },
+    sort_order: { type: Number, default: 10, index: true },
+    is_published: { type: Boolean, default: true, index: true },
+    updated_at: { type: String, required: true },
+  },
+  BaseSchemaOptions
+);
+
+const MediaAssetSchema = new Schema<MediaAsset>(
+  {
+    id: { type: String, required: true, unique: true, index: true },
+    filename: { type: String, required: true },
+    mime_type: {
+      type: String,
+      enum: ["image/jpeg", "image/png", "image/webp", "image/gif"],
+      required: true,
+    },
+    size_bytes: { type: Number, required: true },
+    data_base64: { type: String, required: true },
+    uploaded_by: { type: String, default: "Admin" },
+    created_at: { type: String, required: true, index: true },
+  },
+  BaseSchemaOptions
+);
+
 function getOrCreateModel<T>(name: string, schema: Schema<T>): Model<T> {
   return (mongoose.models[name] as Model<T> | undefined) ?? mongoose.model<T>(name, schema);
 }
@@ -320,3 +563,13 @@ export const MenuScanModel = getOrCreateModel<MenuScanRecord>("MenuScan", MenuSc
 export const SavedItemModel = getOrCreateModel<SavedItemRecord>("SavedItem", SavedItemSchema);
 export const ReportModel = getOrCreateModel<ReportRecord>("Report", ReportSchema);
 export const DailyVisitModel = getOrCreateModel<DailyVisitRecord>("DailyVisit", DailyVisitSchema);
+export const SiteContentModel = getOrCreateModel<SiteContent>("SiteContent", SiteContentSchema);
+export const ServiceItemModel = getOrCreateModel<ServiceItem>("ServiceItem", ServiceItemSchema);
+export const BlogPostModel = getOrCreateModel<BlogPost>("BlogPost", BlogPostSchema);
+export const CareerOpeningModel = getOrCreateModel<CareerOpening>("CareerOpening", CareerOpeningSchema);
+export const JobApplicationModel = getOrCreateModel<JobApplication>("JobApplication", JobApplicationSchema);
+export const ContactEnquiryModel = getOrCreateModel<ContactEnquiry>("ContactEnquiry", ContactEnquirySchema);
+export const PartnerItemModel = getOrCreateModel<PartnerItem>("PartnerItem", PartnerItemSchema);
+export const TestimonialModel = getOrCreateModel<TestimonialItem>("TestimonialItem", TestimonialItemSchema);
+export const FaqItemModel = getOrCreateModel<FaqItem>("FaqItem", FaqItemSchema);
+export const MediaAssetModel = getOrCreateModel<MediaAsset>("MediaAsset", MediaAssetSchema);

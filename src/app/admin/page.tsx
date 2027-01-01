@@ -17,11 +17,13 @@ import {
   LogOut,
   Building2,
   Globe,
+  Layers,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { ArchBackdrop } from "@/components/HeritageMotifs";
 import { AdminAuthGate } from "@/components/admin/AdminAuthGate";
 import { AnalyticsPanel } from "@/components/admin/AnalyticsPanel";
+import { SiteCmsPanel } from "@/components/admin/cms/SiteCmsPanel";
 import type {
   AdminCity,
   AdminTab,
@@ -638,6 +640,7 @@ export default function AdminPage() {
                     ? ([{ id: "orders", label: `Orders (${orders.length})`, icon: Receipt }] as const)
                     : []),
                   { id: "analytics", label: "Analytics", icon: BarChart3 },
+                  { id: "cms", label: "Website CMS", icon: Layers },
                 ] as const
               ).map(({ id, label, icon: Icon }) => (
                 <button
@@ -995,6 +998,11 @@ export default function AdminPage() {
                 refreshing={refreshingAnalytics}
                 onRefresh={() => void refreshAnalytics()}
               />
+            )}
+
+            {/* WEBSITE CMS TAB (all 10 pages, media, enquiries, applications) */}
+            {tab === "cms" && (user?.role === "admin" || user?.role === "editor") && (
+              <SiteCmsPanel userRole={user.role} showToast={showToast} />
             )}
           </div>
         )}

@@ -316,4 +316,14 @@ export interface WayVoiceDatabase {
   reports: ReportRecord[];
   daily_visits?: DailyVisitRecord[];
   otp_challenges: { phone: string; code: string; expires_at: string }[];
+  cms_site_content?: import("./cms").SiteContent;
+  cms_services?: import("./cms").ServiceItem[];
+  cms_blog_posts?: import("./cms").BlogPost[];
+  cms_careers?: import("./cms").CareerOpening[];
+  cms_applications?: import("./cms").JobApplication[];
+  cms_enquiries?: import("./cms").ContactEnquiry[];
+  cms_partners?: import("./cms").PartnerItem[];
+  cms_testimonials?: import("./cms").TestimonialItem[];
+  cms_faqs?: import("./cms").FaqItem[];
+  cms_media?: import("./cms").MediaAsset[];
 }

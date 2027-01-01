@@ -1,6 +1,6 @@
 import type { City, OrderRecord } from "@/types/domain";
 
-export type AdminTab = "cities" | "landmarks" | "reports" | "orders" | "analytics";
+export type AdminTab = "cities" | "landmarks" | "reports" | "orders" | "analytics" | "cms";
 
 export interface AdminCity extends City {
   landmark_count: number;
