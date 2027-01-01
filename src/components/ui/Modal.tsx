@@ -47,7 +47,7 @@ export function Modal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`wv-card my-auto w-full ${maxWidthClass} p-6 ${className}`}
+        className={`wv-card my-auto max-h-[90dvh] w-full overflow-y-auto ${maxWidthClass} p-5 sm:p-6 ${className}`}
       >
         <div className="flex items-start justify-between gap-3">
           <h2 id={titleId} className="text-xl font-semibold text-[var(--color-maroon)]">

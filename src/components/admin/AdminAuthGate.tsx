@@ -78,14 +78,14 @@ export function AdminAuthGate({
         </aside>
 
         {/* Right Form Panel */}
-        <section className="flex flex-col justify-center bg-[var(--color-ivory)] p-7 sm:p-10">
+        <section className="flex flex-col justify-center bg-[var(--color-ivory)] p-5 sm:p-10">
           <div className="mb-5 flex flex-col items-center md:hidden">
             <BrandLogo size={54} />
             <BrandWordmark className="mt-2 text-sm tracking-[0.2em] text-[var(--color-maroon)]" />
           </div>
 
           <div className="text-center">
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--color-maroon)]">
+            <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-maroon)] sm:text-4xl">
               Admin Sign in
             </h1>
             <HeritageDivider className="mx-auto mt-3 max-w-[140px]" />
@@ -192,7 +192,7 @@ export function AdminAuthGate({
   return (
     <div className="relative z-10 w-full max-w-[520px] overflow-hidden rounded-2xl border border-[var(--color-gold)]/55 bg-[var(--color-ivory)] text-center shadow-[var(--shadow-lift)]">
       <div className="wv-jali-bg h-2 w-full bg-[var(--color-maroon)]" aria-hidden="true" />
-      <div className="p-8 sm:p-10">
+      <div className="p-6 sm:p-10">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[var(--color-gold)]/60 bg-[var(--color-sandstone)] text-[var(--color-maroon)]">
           <ShieldAlert className="h-7 w-7" aria-hidden="true" />
         </div>

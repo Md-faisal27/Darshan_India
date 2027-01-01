@@ -26,10 +26,10 @@ export default function CitiesPage() {
   return (
     <div className="min-h-screen bg-[var(--wv-bg)] text-[var(--wv-text)]">
       <Navbar />
-      <main id="main-content" className="mx-auto max-w-[1120px] px-4 py-10 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
               {lang === "hi" ? "शहर" : "Cities"}
             </h1>
             <p className="mt-2 max-w-xl text-sm text-[var(--wv-text-muted)]">
@@ -65,7 +65,7 @@ export default function CitiesPage() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((city) => (
             <div key={city.id} className="wv-card flex flex-col overflow-hidden">
               <div

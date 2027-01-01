@@ -307,7 +307,7 @@ export function CityMapPicker({
       {/* Place search inside selected city */}
       <div className="relative">
         <div className="flex gap-2">
-          <div className="relative flex-1">
+          <div className="relative min-w-0 flex-1">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--wv-text-muted)]"
               aria-hidden="true"
@@ -363,7 +363,7 @@ export function CityMapPicker({
       <div
         ref={containerRef}
         aria-label={`Interactive map picker for ${cityName}`}
-        className="relative z-0 h-64 w-full overflow-hidden rounded-xl border border-[var(--color-gold)]/60 bg-[var(--color-ivory)]"
+        className="relative z-0 h-52 w-full overflow-hidden rounded-xl border border-[var(--color-gold)]/60 bg-[var(--color-ivory)] sm:h-64"
       />
     </div>
   );

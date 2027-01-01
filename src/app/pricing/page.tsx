@@ -271,7 +271,7 @@ function PricingContent() {
           aria-labelledby="checkout-title"
           className="fixed inset-0 z-50 flex items-end justify-center bg-[#2B2118]/50 p-0 sm:items-center sm:p-4"
         >
-          <div className="wv-card w-full max-w-md rounded-b-none p-6 sm:rounded-2xl">
+          <div className="wv-card safe-bottom max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-b-none p-5 sm:rounded-2xl sm:p-6">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h2 id="checkout-title" className="text-xl font-bold">

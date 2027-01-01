@@ -552,13 +552,13 @@ export default function AdminPage() {
     cityFilter === "all" ? landmarks : landmarks.filter((l) => l.city_slug === cityFilter);
 
   return (
-    <div className="min-h-screen bg-[var(--color-ivory)] text-[var(--color-espresso)]">
+    <div className="min-h-dvh bg-[var(--color-ivory)] text-[var(--color-espresso)]">
       <main
         id="main-content"
         className={
           !loadingSession && isAuthorized
-            ? "mx-auto max-w-[1120px] px-4 py-8 sm:px-6"
-            : "relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 sm:px-6"
+            ? "mx-auto max-w-[1120px] min-w-0 px-3.5 py-6 sm:px-6 sm:py-8"
+            : "relative flex min-h-dvh items-center justify-center overflow-x-clip px-3.5 py-8 sm:px-6 sm:py-10"
         }
       >
         {(loadingSession || signingOut || !isAuthorized) && (
@@ -584,20 +584,20 @@ export default function AdminPage() {
             onSwitchAccount={() => void handleSwitchAccount()}
           />
         ) : (
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--wv-accent)]">
                   Darshan CMS · Signed in as {user?.display_name} ({user?.role})
                 </p>
-                <h1 className="mt-1 text-3xl font-bold tracking-tight">Operations Console</h1>
+                <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Operations Console</h1>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={signingOut}
                   onClick={() => void signOut()}
-                  className="wv-btn-secondary inline-flex items-center gap-1.5 px-4 text-sm disabled:opacity-60"
+                  className="wv-btn-secondary inline-flex items-center gap-1.5 px-3.5 text-xs disabled:opacity-60 sm:px-4 sm:text-sm"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   Sign out
@@ -606,7 +606,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setCityModalOpen(true)}
-                    className="wv-btn-secondary inline-flex items-center gap-1.5 px-4 text-sm"
+                    className="wv-btn-secondary inline-flex items-center gap-1.5 px-3.5 text-xs sm:px-4 sm:text-sm"
                   >
                     <Building2 className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
                     Add City
@@ -615,7 +615,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="wv-btn-accent inline-flex items-center gap-1.5 px-5 text-sm"
+                  className="wv-btn-accent inline-flex items-center gap-1.5 px-4 text-xs sm:px-5 sm:text-sm"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   Add Landmark
@@ -624,7 +624,7 @@ export default function AdminPage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex flex-wrap gap-2 border-b border-[var(--wv-border)] pb-3">
+            <div className="flex flex-wrap gap-1.5 border-b border-[var(--wv-border)] pb-3 sm:gap-2">
               {(
                 [
                   { id: "cities", label: `Cities (${cities.length})`, icon: Building2 },
@@ -647,7 +647,7 @@ export default function AdminPage() {
                     setTab(id);
                     if (id === "analytics") void refreshAnalytics();
                   }}
-                  className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 text-sm font-medium transition ${
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap transition sm:min-h-[42px] sm:gap-2 sm:px-4 sm:text-sm ${
                     tab === id
                       ? "bg-[var(--wv-primary)] text-[var(--wv-primary-fg)]"
                       : "border border-[var(--wv-border)] bg-[var(--wv-surface)] text-[var(--wv-text-muted)]"
@@ -662,7 +662,7 @@ export default function AdminPage() {
             {/* CITIES TAB */}
             {tab === "cities" && (
               <section className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {cities.map((city) => (
                     <article key={city.id} className="wv-card-flat overflow-hidden">
                       <div
@@ -872,9 +872,9 @@ export default function AdminPage() {
                   </p>
                 ) : (
                   reports.map((rep) => (
-                    <article key={rep.id} className="wv-card-flat p-5">
+                    <article key={rep.id} className="wv-card-flat p-4 sm:p-5">
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
+                        <div className="min-w-0 flex-1 break-words">
                           <div className="flex flex-wrap items-center gap-2 text-xs">
                             <span className="rounded-full bg-[var(--wv-warn-bg)] px-2.5 py-0.5 font-semibold capitalize text-[var(--wv-warn)]">
                               {rep.status}
@@ -1014,7 +1014,7 @@ export default function AdminPage() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={(e) => void handleCreateLandmark(e)}
-            className="wv-card my-auto w-full max-w-2xl space-y-4 p-6"
+            className="wv-card my-auto max-h-[90dvh] w-full max-w-2xl space-y-4 overflow-y-auto p-4 sm:p-6"
           >
             <div className="flex items-start justify-between">
               <h2 id="add-lm-title" className="text-xl font-bold">
@@ -1099,7 +1099,7 @@ export default function AdminPage() {
                   setFormLng(nextLng);
                 }}
               />
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <input
                   type="number"
                   step="0.0001"
@@ -1188,7 +1188,7 @@ export default function AdminPage() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={(e) => void handleCreateCity(e)}
-            className="wv-card my-auto w-full max-w-xl space-y-4 p-6"
+            className="wv-card my-auto max-h-[90dvh] w-full max-w-xl space-y-4 overflow-y-auto p-4 sm:p-6"
           >
             <div className="flex items-start justify-between">
               <h2 id="add-city-title" className="text-xl font-bold">
@@ -1300,7 +1300,7 @@ export default function AdminPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="city-lat" className="block text-xs text-[var(--wv-text-muted)]">
                   Center latitude

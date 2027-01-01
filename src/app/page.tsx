@@ -123,12 +123,12 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[var(--wv-bg)] text-[var(--wv-text)]">
       <Navbar />
 
-      <main id="main-content" className="mx-auto max-w-[1120px] px-4 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-[1120px] overflow-x-clip px-4 sm:px-6">
         {/* Hero */}
-        <section className="relative grid grid-cols-1 items-center gap-10 pt-10 pb-16 lg:grid-cols-[1.15fr_0.85fr] lg:pt-16">
-          <ArchBackdrop className="absolute -top-6 left-1/2 h-[420px] w-[640px] -translate-x-1/2 text-[var(--color-gold)] opacity-[0.22] lg:left-[26%]" />
-          <div className="relative z-10">
-            <h1 className="text-[2.5rem] leading-[1.08] font-semibold tracking-tight text-[var(--wv-text)] sm:text-[3.5rem]">
+        <section className="relative grid grid-cols-1 items-center gap-8 pt-8 pb-12 sm:gap-10 sm:pt-10 sm:pb-16 lg:grid-cols-[1.15fr_0.85fr] lg:pt-16">
+          <ArchBackdrop className="absolute -top-6 left-1/2 h-[340px] w-[520px] max-w-[130vw] -translate-x-1/2 text-[var(--color-gold)] opacity-[0.22] sm:h-[420px] sm:w-[640px] lg:left-[26%]" />
+          <div className="relative z-10 min-w-0">
+            <h1 className="text-[2.1rem] leading-[1.12] font-semibold tracking-tight text-[var(--wv-text)] sm:text-[3rem] lg:text-[3.5rem]">
               {tr("heroTitle")}
             </h1>
 
@@ -181,14 +181,14 @@ export default function LandingPage() {
           </div>
 
           {/* Interactive Demo Preview Card */}
-          <div className="wv-card relative z-10 overflow-hidden p-6">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--wv-warn-bg)] text-[var(--wv-accent)]">
+          <div className="wv-card relative z-10 min-w-0 overflow-hidden p-4 sm:p-6">
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--wv-warn-bg)] text-[var(--wv-accent)]">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
-                  <p className="text-sm font-semibold text-[var(--wv-text)]">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[var(--wv-text)]">
                     {lang === "hi" ? "दशाश्वमेध घाट, वाराणसी" : "Dashashwamedh Ghat, Varanasi"}
                   </p>
                   <p className="text-xs text-[var(--wv-text-muted)]">
@@ -200,7 +200,7 @@ export default function LandingPage() {
                 type="button"
                 onClick={handleToggleDemo}
                 aria-label={playingDemo ? tr("stopDemo") : tr("playDemo")}
-                className="wv-btn-accent inline-flex h-11 w-11 items-center justify-center rounded-full p-0"
+                className="wv-btn-accent inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-0"
               >
                 {playingDemo ? (
                   <Square className="h-4 w-4 fill-current" aria-hidden="true" />
@@ -239,17 +239,17 @@ export default function LandingPage() {
         <HeritageDivider className="mx-auto max-w-md py-2" />
 
         {/* 3-Step Explainer */}
-        <section className="py-12" aria-labelledby="how-it-works">
-          <h2 id="how-it-works" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <section className="py-10 sm:py-12" aria-labelledby="how-it-works">
+          <h2 id="how-it-works" className="text-2xl font-semibold tracking-tight sm:text-4xl">
             How Darshan works
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
             {[
               { icon: Headphones, title: tr("step1Title"), desc: tr("step1Desc") },
               { icon: ShieldCheck, title: tr("step2Title"), desc: tr("step2Desc") },
               { icon: Languages, title: tr("step3Title"), desc: tr("step3Desc") },
             ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="wv-card-flat p-6">
+              <div key={title} className="wv-card-flat p-5 sm:p-6">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-gold)]/55 bg-[var(--color-teal)] text-[var(--color-ivory)]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
@@ -281,7 +281,7 @@ export default function LandingPage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {cities.map((city) => (
               <Link
                 key={city.id}

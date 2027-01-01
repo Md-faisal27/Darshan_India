@@ -68,12 +68,12 @@ export default function HelpPage() {
     <div className="min-h-screen bg-[var(--color-ivory)] text-[var(--color-espresso)]">
       <Navbar />
 
-      <main id="main-content" className="relative overflow-hidden">
+      <main id="main-content" className="relative overflow-x-clip">
         {/* Header */}
-        <section className="relative mx-auto max-w-4xl px-4 pt-12 pb-8 text-center sm:px-6 sm:pt-16">
-          <ArchBackdrop className="absolute top-0 left-1/2 h-[320px] w-[560px] -translate-x-1/2 text-[var(--color-gold)] opacity-[0.18]" />
+        <section className="relative mx-auto max-w-4xl px-4 pt-10 pb-8 text-center sm:px-6 sm:pt-16">
+          <ArchBackdrop className="absolute top-0 left-1/2 h-[280px] w-[500px] max-w-[130vw] -translate-x-1/2 text-[var(--color-gold)] opacity-[0.18] sm:h-[320px] sm:w-[560px]" />
           <div className="relative z-10">
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--color-maroon)] sm:text-5xl">
+            <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-maroon)] sm:text-5xl">
               Help &amp; Privacy
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--color-espresso-muted)] sm:text-base">
@@ -124,7 +124,7 @@ export default function HelpPage() {
             </h2>
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {GUIDE_CARDS.map(({ id, icon: Icon, title, body }) => (
-                <article key={id} className="wv-card-flat p-6">
+                <article key={id} className="wv-card-flat p-5 sm:p-6">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-gold)]/55 bg-[var(--color-ivory)] text-[var(--color-maroon)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -178,7 +178,7 @@ export default function HelpPage() {
             <div className="mt-5 flex flex-col gap-3">
               {HELP_FAQ.map((item) => (
                 <details key={item.q} className="group wv-card-flat overflow-hidden">
-                  <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-medium text-[var(--color-espresso)] [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-[var(--color-espresso)] sm:min-h-[56px] sm:gap-4 sm:px-5 sm:py-4 sm:text-base [&::-webkit-details-marker]:hidden">
                     <span>{item.q}</span>
                     <ChevronDown
                       className="h-5 w-5 shrink-0 text-[var(--color-gold)] transition-transform group-open:rotate-180"
@@ -200,7 +200,7 @@ export default function HelpPage() {
             className="scroll-mt-24 overflow-hidden rounded-2xl border border-[var(--color-gold)]/60 bg-[var(--color-sandstone)] shadow-[var(--shadow-soft)]"
           >
             <div className="wv-jali-bg h-2 w-full bg-[var(--color-teal)]" aria-hidden="true" />
-            <div className="p-6 sm:p-8">
+            <div className="p-5 sm:p-8">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-gold)]/55 bg-[var(--color-ivory)] text-[var(--color-teal)]">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />

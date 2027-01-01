@@ -48,12 +48,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (loadingSession || signingOut || !isSignedIn) {
     return (
-      <div className="min-h-screen bg-[var(--color-ivory)] text-[var(--color-espresso)]">
+      <div className="min-h-dvh bg-[var(--color-ivory)] text-[var(--color-espresso)]">
         <header className="border-b border-[var(--color-gold)]/45 bg-[var(--color-ivory)]">
-          <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-2 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-2.5">
-              <BrandLogo size={38} />
-              <Link href="/" className="wv-brand-wordmark text-[1rem] text-[var(--color-maroon)]">
+          <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
+            <div className="flex items-center gap-2">
+              <BrandLogo size={36} />
+              <Link href="/" className="wv-brand-wordmark text-[0.95rem] text-[var(--color-maroon)] sm:text-[1rem]">
                 Darshan
               </Link>
             </div>
@@ -95,27 +95,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--color-ivory)] text-[var(--color-espresso)]">
+    <div className="min-h-dvh bg-[var(--color-ivory)] text-[var(--color-espresso)]">
       {/* Top App Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--color-gold)]/45 bg-[var(--color-ivory)]">
-        <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-2 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <BrandLogo size={38} />
+        <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-1.5 px-3 py-2.5 sm:gap-2 sm:px-6 sm:py-3">
+          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
+            <BrandLogo size={36} />
             <Link href="/app" className="hidden wv-brand-wordmark text-[1rem] text-[var(--color-maroon)] sm:inline">
               Darshan
             </Link>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <PassStatusChip compact />
 
             <button
               type="button"
               onClick={toggleLanguage}
               aria-label={lang === "en" ? "Switch to Hindi" : "Switch to English"}
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-full border border-[var(--color-gold)]/60 bg-[var(--color-sandstone)] px-3 text-xs font-medium text-[var(--color-espresso)] transition hover:border-[var(--color-maroon)]"
+              className="inline-flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center gap-1 rounded-full border border-[var(--color-gold)]/60 bg-[var(--color-sandstone)] px-2.5 text-xs font-medium text-[var(--color-espresso)] transition hover:border-[var(--color-maroon)] sm:min-h-[40px] sm:gap-1.5 sm:px-3"
             >
-              <Globe className="h-3.5 w-3.5 text-[var(--color-gold)]" aria-hidden="true" />
+              <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
               <span>{lang === "en" ? "HI" : "EN"}</span>
             </button>
 
@@ -125,17 +125,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={() => void signOut()}
               aria-label={tr("signOut")}
               title={tr("signOut")}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[var(--color-maroon)]/45 bg-[var(--color-ivory)] px-3.5 text-xs font-medium whitespace-nowrap text-[var(--color-maroon)] transition hover:bg-[var(--color-maroon)] hover:text-[var(--color-ivory)] disabled:opacity-60"
+              className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--color-maroon)]/45 bg-[var(--color-ivory)] px-2.5 text-xs font-medium whitespace-nowrap text-[var(--color-maroon)] transition hover:bg-[var(--color-maroon)] hover:text-[var(--color-ivory)] disabled:opacity-60 min-[360px]:px-3 sm:min-h-[40px] sm:px-3.5"
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{tr("signOut")}</span>
+              <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden min-[360px]:inline">{tr("signOut")}</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Responsive Frame */}
-      <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-8 px-4 pt-6 pb-28 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:pb-14">
+      <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-6 px-3.5 pt-4 pb-28 sm:gap-8 sm:px-6 sm:pt-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:pb-14">
         {/* Desktop Side Rail */}
         <aside className="hidden flex-col gap-5 lg:flex">
           <nav aria-label="Workspace navigation" className="flex flex-col gap-1.5">
@@ -184,12 +184,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[58px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-medium transition ${
+                className={`flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium transition sm:text-[11px] ${
                   active ? "text-[var(--color-maroon)]" : "text-[var(--color-espresso-muted)]"
                 }`}
               >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span className="truncate">{label}</span>
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="max-w-full truncate">{label}</span>
               </Link>
             );
           })}

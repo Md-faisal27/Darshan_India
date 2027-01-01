@@ -79,7 +79,7 @@ export function CityDetailClient({ initialCity, initialLandmarks }: CityDetailCl
   return (
     <div className="min-h-screen bg-[var(--wv-bg)] text-[var(--wv-text)]">
       <Navbar />
-      <main id="main-content" className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-[1120px] px-4 py-6 sm:px-6 sm:py-8">
         <Link
           href="/cities"
           className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[var(--wv-text-muted)] hover:text-[var(--wv-text)]"
@@ -89,14 +89,14 @@ export function CityDetailClient({ initialCity, initialLandmarks }: CityDetailCl
         </Link>
 
         <div
-          className={`wv-jali-bg mt-4 rounded-2xl border border-[var(--color-gold)]/50 ${city.hero_gradient} p-6 text-[var(--color-ivory)] sm:p-10`}
+          className={`wv-jali-bg mt-4 rounded-2xl border border-[var(--color-gold)]/50 ${city.hero_gradient} p-5 text-[var(--color-ivory)] sm:p-10`}
         >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-5">
+            <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
                 {city.state}, {city.country} · {landmarks.length} verified landmarks
               </p>
-              <h1 className="mt-1 text-3xl font-bold text-[var(--color-ivory)] sm:text-4xl">
+              <h1 className="mt-1 text-2xl font-bold text-[var(--color-ivory)] sm:text-4xl">
                 {lang === "hi" ? city.name_hi : city.name}
               </h1>
               <p className="mt-1.5 max-w-xl text-sm text-white/90">
@@ -129,7 +129,7 @@ export function CityDetailClient({ initialCity, initialLandmarks }: CityDetailCl
           {visible.map((lm) => {
             const isPlaying = playingId === lm.id;
             return (
-              <article key={lm.id} className="wv-card-flat flex flex-col justify-between p-5">
+              <article key={lm.id} className="wv-card-flat flex flex-col justify-between p-4 sm:p-5">
                 <div>
                   <span className="inline-block rounded-full bg-[var(--wv-surface-elevated)] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[var(--wv-primary-text)]">
                     {lm.category}

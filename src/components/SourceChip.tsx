@@ -16,14 +16,14 @@ export function SourceChip({ source }: { source: SourceCitation }) {
         className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--wv-border-strong)] bg-[var(--wv-surface-elevated)] px-3 py-1 text-xs font-medium text-[var(--wv-primary-text)] transition hover:border-[var(--wv-accent)]"
       >
         <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--wv-success)]" aria-hidden="true" />
-        <span className="max-w-[220px] truncate">{source.label}</span>
+        <span className="max-w-[min(220px,calc(100vw-6rem))] truncate">{source.label}</span>
       </button>
 
       {open && (
         <div
           role="dialog"
           aria-label="Verified source citation"
-          className="wv-card absolute bottom-full left-0 z-30 mb-2 w-72 p-3.5 text-left text-sm"
+          className="wv-card fixed inset-x-4 bottom-24 z-40 p-3.5 text-left text-sm sm:absolute sm:inset-x-auto sm:bottom-full sm:left-0 sm:z-30 sm:mb-2 sm:w-72"
         >
           <div className="flex items-start justify-between gap-2">
             <div>

@@ -336,7 +336,7 @@ export default function TranslatePage() {
           {/* Transcript Canvas */}
           <div
             aria-live="polite"
-            className="flex min-h-[280px] max-h-[52vh] flex-col gap-3 overflow-y-auto rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-4"
+            className="flex min-h-[240px] max-h-[48dvh] flex-col gap-3 overflow-y-auto rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-3.5 sm:min-h-[280px] sm:p-4"
           >
             {convoMessages.length === 0 ? (
               <div className="m-auto text-center">
@@ -349,15 +349,17 @@ export default function TranslatePage() {
               convoMessages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`rounded-2xl p-3.5 ${
+                  className={`rounded-2xl p-3 sm:p-3.5 ${
                     msg.side === "a"
-                      ? "mr-8 bg-[var(--wv-surface-elevated)] text-[var(--wv-text)]"
-                      : "wv-monument-card ml-8"
+                      ? "mr-4 bg-[var(--wv-surface-elevated)] text-[var(--wv-text)] sm:mr-8"
+                      : "wv-monument-card ml-4 sm:ml-8"
                   }`}
                 >
-                  <p className="text-xs opacity-75">{msg.original}</p>
+                  <p className="break-words text-xs opacity-75">{msg.original}</p>
                   <div className="mt-1 flex items-end justify-between gap-2">
-                    <p className="text-lg font-medium leading-snug">{msg.translated}</p>
+                    <p className="min-w-0 break-words text-base font-medium leading-snug sm:text-lg">
+                      {msg.translated}
+                    </p>
                     <button
                       type="button"
                       onClick={() =>
@@ -376,13 +378,13 @@ export default function TranslatePage() {
           </div>
 
           {/* Dual Language Mics */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-4">
-            <div className="flex flex-col items-center gap-2">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-3 sm:gap-3 sm:p-4">
+            <div className="flex min-w-0 flex-col items-center gap-2">
               <select
                 aria-label="Speaker A language"
                 value={convoLangA}
                 onChange={(e) => setConvoLangA(e.target.value as SupportedLanguage)}
-                className="min-h-[36px] rounded-full bg-transparent px-2 text-center text-sm font-medium text-[var(--wv-text)]"
+                className="min-h-[36px] max-w-full truncate rounded-full bg-transparent px-1.5 text-center text-xs font-medium text-[var(--wv-text)] sm:px-2 sm:text-sm"
               >
                 {SUPPORTED_LANGUAGES.map((code) => (
                   <option key={code} value={code}>
@@ -395,7 +397,7 @@ export default function TranslatePage() {
                 onClick={() => startVoice("a")}
                 aria-label={`Speak ${LANGUAGE_META[convoLangA].name}`}
                 aria-pressed={listening === "a"}
-                className={`inline-flex h-16 w-16 items-center justify-center rounded-full shadow-lg transition active:scale-95 ${
+                className={`inline-flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition active:scale-95 sm:h-16 sm:w-16 ${
                   listening === "a"
                     ? "bg-[#D64545] text-white"
                     : "bg-[var(--wv-accent)] text-[var(--wv-accent-fg)]"
@@ -416,17 +418,17 @@ export default function TranslatePage() {
                 setConvoLangB(convoLangA);
               }}
               aria-label="Swap languages"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--wv-border)] text-[var(--wv-text-muted)] hover:border-[var(--wv-accent)]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--wv-border)] text-[var(--wv-text-muted)] hover:border-[var(--wv-accent)] sm:h-10 sm:w-10"
             >
               <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex min-w-0 flex-col items-center gap-2">
               <select
                 aria-label="Speaker B language"
                 value={convoLangB}
                 onChange={(e) => setConvoLangB(e.target.value as SupportedLanguage)}
-                className="min-h-[36px] rounded-full bg-transparent px-2 text-center text-sm font-medium text-[var(--wv-text)]"
+                className="min-h-[36px] max-w-full truncate rounded-full bg-transparent px-1.5 text-center text-xs font-medium text-[var(--wv-text)] sm:px-2 sm:text-sm"
               >
                 {SUPPORTED_LANGUAGES.map((code) => (
                   <option key={code} value={code}>
@@ -439,7 +441,7 @@ export default function TranslatePage() {
                 onClick={() => startVoice("b")}
                 aria-label={`Speak ${LANGUAGE_META[convoLangB].name}`}
                 aria-pressed={listening === "b"}
-                className={`inline-flex h-16 w-16 items-center justify-center rounded-full shadow-lg transition active:scale-95 ${
+                className={`inline-flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition active:scale-95 sm:h-16 sm:w-16 ${
                   listening === "b"
                     ? "bg-[#6B1E2E] text-[#FAF6EE] ring-2 ring-[#B08D57]"
                     : "bg-[#1F4E4A] text-[#FAF6EE] ring-1 ring-[#B08D57]/60"
@@ -470,8 +472,8 @@ export default function TranslatePage() {
     <AppShell>
       <div className="mx-auto flex max-w-xl flex-col gap-4">
         {/* Clean Language Bar */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-          <div className="relative">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
+          <div className="relative min-w-0">
             <select
               aria-label="Source language"
               value={sourceOpt}
@@ -479,7 +481,7 @@ export default function TranslatePage() {
                 setSourceOpt(e.target.value as SourceOption);
                 setDetectedLang(null);
               }}
-              className="min-h-[46px] w-full appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-8 pl-4 text-center text-sm font-semibold text-[var(--wv-text)] transition hover:border-[var(--wv-accent)]"
+              className="min-h-[44px] w-full min-w-0 truncate appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-7 pl-2.5 text-center text-xs font-semibold text-[var(--wv-text)] transition hover:border-[var(--wv-accent)] sm:min-h-[46px] sm:pr-8 sm:pl-4 sm:text-sm"
             >
               <option value="auto">Detect language</option>
               {SUPPORTED_LANGUAGES.map((code) => (
@@ -488,24 +490,24 @@ export default function TranslatePage() {
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[var(--wv-text-muted)]" aria-hidden="true" />
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--wv-text-muted)] sm:right-3 sm:h-4 sm:w-4" aria-hidden="true" />
           </div>
 
           <button
             type="button"
             onClick={handleSwap}
             aria-label="Swap languages"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--wv-text-muted)] transition hover:bg-[var(--wv-surface-elevated)] hover:text-[var(--wv-text)]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--wv-text-muted)] transition hover:bg-[var(--wv-surface-elevated)] hover:text-[var(--wv-text)] sm:h-11 sm:w-11"
           >
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          <div className="relative">
+          <div className="relative min-w-0">
             <select
               aria-label="Target language"
               value={targetLang}
               onChange={(e) => setTargetLang(e.target.value as SupportedLanguage)}
-              className="min-h-[46px] w-full appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-8 pl-4 text-center text-sm font-semibold text-[var(--wv-text)] transition hover:border-[var(--wv-accent)]"
+              className="min-h-[44px] w-full min-w-0 truncate appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-7 pl-2.5 text-center text-xs font-semibold text-[var(--wv-text)] transition hover:border-[var(--wv-accent)] sm:min-h-[46px] sm:pr-8 sm:pl-4 sm:text-sm"
             >
               {SUPPORTED_LANGUAGES.map((code) => (
                 <option key={code} value={code}>
@@ -513,7 +515,7 @@ export default function TranslatePage() {
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[var(--wv-text-muted)]" aria-hidden="true" />
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--wv-text-muted)] sm:right-3 sm:h-4 sm:w-4" aria-hidden="true" />
           </div>
         </div>
 
@@ -546,7 +548,7 @@ export default function TranslatePage() {
             }}
             placeholder={listening === "simple" ? "Listening…" : "Enter text"}
             aria-label="Text to translate"
-            className="mt-2 w-full resize-none bg-transparent text-2xl leading-snug font-normal text-[var(--wv-text)] placeholder:text-[var(--wv-text-muted)]/60 focus:outline-none"
+            className="mt-2 w-full resize-none bg-transparent text-xl leading-snug font-normal text-[var(--wv-text)] placeholder:text-[var(--wv-text-muted)]/60 focus:outline-none sm:text-2xl"
           />
 
           <div className="mt-2 flex items-center justify-between">
@@ -594,7 +596,7 @@ export default function TranslatePage() {
               <div className="mt-3 h-8 w-3/4 animate-pulse rounded-lg bg-white/15" />
             ) : (
               <p
-                className={`mt-2 text-2xl leading-snug font-medium text-[#FAF6EE] transition-opacity ${
+                className={`mt-2 break-words text-xl leading-snug font-medium text-[#FAF6EE] transition-opacity sm:text-2xl ${
                   translating ? "opacity-75" : "opacity-100"
                 }`}
               >
@@ -639,7 +641,7 @@ export default function TranslatePage() {
         )}
 
         {/* Google Translate–style Bottom Voice & Conversation Controls */}
-        <div className="mt-2 flex items-center justify-center gap-5 pt-2">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3 pt-2 sm:gap-5">
           <button
             type="button"
             onClick={() => {

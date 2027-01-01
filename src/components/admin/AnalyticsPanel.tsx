@@ -106,26 +106,26 @@ export function AnalyticsPanel({
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-4">
         {kpis.map((kpi) => (
-          <div key={kpi.label} className="wv-card-flat p-4">
-            <p className="text-xs text-[var(--wv-text-muted)]">{kpi.label}</p>
-            <p className="mt-1 text-2xl font-bold text-[var(--wv-text)]">{kpi.val}</p>
-            <p className="mt-0.5 text-[11px] text-[var(--wv-text-muted)]">{kpi.sub}</p>
+          <div key={kpi.label} className="wv-card-flat min-w-0 p-3 sm:p-4">
+            <p className="text-[11px] leading-snug text-[var(--wv-text-muted)] sm:text-xs">{kpi.label}</p>
+            <p className="mt-1 break-words text-lg leading-tight font-bold text-[var(--wv-text)] sm:text-2xl">{kpi.val}</p>
+            <p className="mt-0.5 text-[10px] leading-snug text-[var(--wv-text-muted)] sm:text-[11px]">{kpi.sub}</p>
           </div>
         ))}
       </div>
 
       {/* 7-Day Traffic & Usage Charts */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="wv-card-flat p-5">
+        <div className="wv-card-flat p-4 sm:p-5">
           <h2 className="text-base font-bold">7-Day Page Views</h2>
-          <div className="mt-5 grid h-44 grid-cols-7 items-end gap-3">
+          <div className="mt-5 grid h-40 grid-cols-7 items-end gap-1.5 sm:h-44 sm:gap-3">
             {analytics.daily_visits.map((day) => {
               const pct = day.views === 0 ? 4 : Math.max(12, Math.round((day.views / maxViews) * 100));
               return (
-                <div key={day.date} className="flex h-full flex-col items-center justify-end gap-2">
-                  <span className="text-[11px] font-semibold text-[var(--wv-text)]">{day.views}</span>
+                <div key={day.date} className="flex h-full min-w-0 flex-col items-center justify-end gap-1.5 sm:gap-2">
+                  <span className="text-[10px] font-semibold text-[var(--wv-text)] sm:text-[11px]">{day.views}</span>
                   <div
                     style={{ height: `${pct}%` }}
                     className={`w-full max-w-[44px] rounded-t-lg ${
@@ -135,24 +135,24 @@ export function AnalyticsPanel({
                     }`}
                     title={`${day.day} (${day.date}): ${day.views} views, ${day.unique_visitors} unique visitors`}
                   />
-                  <span className="text-xs text-[var(--wv-text-muted)]">{day.day}</span>
+                  <span className="truncate text-[10px] text-[var(--wv-text-muted)] sm:text-xs">{day.day}</span>
                 </div>
               );
             })}
           </div>
         </div>
 
-        <div className="wv-card-flat p-5">
+        <div className="wv-card-flat p-4 sm:p-5">
           <h2 className="text-base font-bold">
             7-Day Feature Usage (Narrations + Q&amp;A + Translate + Scan)
           </h2>
-          <div className="mt-5 grid h-44 grid-cols-7 items-end gap-3">
+          <div className="mt-5 grid h-40 grid-cols-7 items-end gap-1.5 sm:h-44 sm:gap-3">
             {analytics.daily_activity.map((day) => {
               const total = day.qa + day.narrations + day.translations + day.scans;
               const pct = total === 0 ? 4 : Math.max(12, Math.round((total / maxActivity) * 100));
               return (
-                <div key={day.day} className="flex h-full flex-col items-center justify-end gap-2">
-                  <span className="text-[11px] font-semibold text-[var(--wv-text)]">{total}</span>
+                <div key={day.day} className="flex h-full min-w-0 flex-col items-center justify-end gap-1.5 sm:gap-2">
+                  <span className="text-[10px] font-semibold text-[var(--wv-text)] sm:text-[11px]">{total}</span>
                   <div
                     style={{ height: `${pct}%` }}
                     className={`w-full max-w-[44px] rounded-t-lg ${
@@ -162,7 +162,7 @@ export function AnalyticsPanel({
                     }`}
                     title={`${day.day}: ${day.narrations} narrations, ${day.qa} Q&A, ${day.translations} translate, ${day.scans} scan`}
                   />
-                  <span className="text-xs text-[var(--wv-text-muted)]">{day.day}</span>
+                  <span className="truncate text-[10px] text-[var(--wv-text-muted)] sm:text-xs">{day.day}</span>
                 </div>
               );
             })}
@@ -171,7 +171,7 @@ export function AnalyticsPanel({
       </div>
 
       {/* Top Pages */}
-      <div className="wv-card-flat p-5">
+      <div className="wv-card-flat p-4 sm:p-5">
         <h2 className="text-base font-bold">Top Visited Pages</h2>
         {analytics.top_pages.length === 0 ? (
           <p className="mt-2 text-sm text-[var(--wv-text-muted)]">
@@ -183,9 +183,9 @@ export function AnalyticsPanel({
               const widthPct = Math.max(4, Math.round((entry.views / maxPageViews) * 100));
               return (
                 <li key={entry.path} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-[var(--wv-text)]">{entry.path}</span>
-                    <span className="font-semibold text-[var(--wv-text)]">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="min-w-0 break-all font-mono text-[var(--wv-text)]">{entry.path}</span>
+                    <span className="shrink-0 font-semibold text-[var(--wv-text)]">
                       {entry.views} {entry.views === 1 ? "view" : "views"}
                     </span>
                   </div>

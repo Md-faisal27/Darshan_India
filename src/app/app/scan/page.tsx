@@ -332,9 +332,9 @@ export default function ScanPage() {
     <AppShell>
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
         {/* Clean Language Controls */}
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="photo-script" className="block text-xs font-medium text-[var(--wv-text-muted)]">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="min-w-0">
+            <label htmlFor="photo-script" className="block truncate text-xs font-medium text-[var(--wv-text-muted)]">
               Photo language
             </label>
             <div className="relative mt-1">
@@ -348,7 +348,7 @@ export default function ScanPage() {
                     void runOcrAndTranslate(lastBlobRef.current, next, targetLang);
                   }
                 }}
-                className="min-h-[44px] w-full appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-8 pl-3.5 text-sm font-medium text-[var(--wv-text)]"
+                className="min-h-[44px] w-full min-w-0 truncate appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-7 pl-2.5 text-xs font-medium text-[var(--wv-text)] sm:pr-8 sm:pl-3.5 sm:text-sm"
               >
                 <option value="auto">Auto (EN + HI)</option>
                 {SUPPORTED_LANGUAGES.map((code) => (
@@ -357,12 +357,12 @@ export default function ScanPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[var(--wv-text-muted)]" aria-hidden="true" />
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--wv-text-muted)] sm:right-3 sm:h-4 sm:w-4" aria-hidden="true" />
             </div>
           </div>
 
-          <div>
-            <label htmlFor="target-lang" className="block text-xs font-medium text-[var(--wv-text-muted)]">
+          <div className="min-w-0">
+            <label htmlFor="target-lang" className="block truncate text-xs font-medium text-[var(--wv-text-muted)]">
               Translate into
             </label>
             <div className="relative mt-1">
@@ -370,7 +370,7 @@ export default function ScanPage() {
                 id="target-lang"
                 value={targetLang}
                 onChange={(e) => handleTargetChange(e.target.value as SupportedLanguage)}
-                className="min-h-[44px] w-full appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-8 pl-3.5 text-sm font-medium text-[var(--wv-text)]"
+                className="min-h-[44px] w-full min-w-0 truncate appearance-none rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] pr-7 pl-2.5 text-xs font-medium text-[var(--wv-text)] sm:pr-8 sm:pl-3.5 sm:text-sm"
               >
                 {SUPPORTED_LANGUAGES.map((code) => (
                   <option key={code} value={code}>
@@ -378,13 +378,13 @@ export default function ScanPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[var(--wv-text-muted)]" aria-hidden="true" />
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--wv-text-muted)] sm:right-3 sm:h-4 sm:w-4" aria-hidden="true" />
             </div>
           </div>
         </div>
 
         {/* Camera / Upload Card */}
-        <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-5">
+        <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-4 sm:p-5">
           {cameraActive ? (
             <div className="space-y-3">
               <video
@@ -392,7 +392,7 @@ export default function ScanPage() {
                 autoPlay
                 playsInline
                 muted
-                className="aspect-video w-full rounded-2xl bg-black object-cover"
+                className="aspect-[3/4] max-h-[60dvh] w-full rounded-2xl bg-black object-cover sm:aspect-video"
               />
               <div className="flex gap-2">
                 <button type="button" onClick={captureFromVideo} className="wv-btn-accent flex-1 text-sm">
@@ -444,7 +444,7 @@ export default function ScanPage() {
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border-2 border-dashed border-[var(--wv-border)] bg-[var(--wv-surface-elevated)]/50 p-6 text-center">
+            <div className="rounded-2xl border-2 border-dashed border-[var(--wv-border)] bg-[var(--wv-surface-elevated)]/50 p-4 text-center sm:p-6">
               <Camera className="mx-auto h-9 w-9 text-[var(--wv-accent)]" aria-hidden="true" />
               <p className="mt-2.5 text-base font-semibold text-[var(--wv-text)]">
                 Scan a signboard or menu
@@ -452,11 +452,11 @@ export default function ScanPage() {
               <p className="mt-1 text-xs text-[var(--wv-text-muted)]">
                 Take a clear photo or upload one to translate it into {LANGUAGE_META[targetLang].name}.
               </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <div className="mt-4 flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 <button
                   type="button"
                   onClick={() => void startCamera()}
-                  className="wv-btn-accent inline-flex items-center gap-2 px-5 text-sm"
+                  className="wv-btn-accent inline-flex w-full items-center justify-center gap-2 px-5 text-sm sm:w-auto"
                 >
                   <Camera className="h-4 w-4" aria-hidden="true" />
                   Open camera
@@ -464,7 +464,7 @@ export default function ScanPage() {
                 <button
                   type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="wv-btn-secondary inline-flex items-center gap-2 px-5 text-sm"
+                  className="wv-btn-secondary inline-flex w-full items-center justify-center gap-2 px-5 text-sm sm:w-auto"
                 >
                   <Upload className="h-4 w-4" aria-hidden="true" />
                   Upload photo
@@ -523,7 +523,7 @@ export default function ScanPage() {
         {!loading && translatedFull && (
           <section
             aria-live="polite"
-            className="wv-monument-card rounded-3xl p-5"
+            className="wv-monument-card rounded-3xl p-4 sm:p-5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-white/75">
@@ -554,7 +554,7 @@ export default function ScanPage() {
               </div>
             </div>
 
-            <p className="mt-2 whitespace-pre-line text-xl leading-relaxed font-medium text-[#FAF6EE]">
+            <p className="mt-2 break-words whitespace-pre-line text-lg leading-relaxed font-medium text-[#FAF6EE] sm:text-xl">
               {translatedFull}
             </p>
           </section>
@@ -595,8 +595,8 @@ export default function ScanPage() {
                 className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-3.5"
               >
                 <div className="min-w-0">
-                  <p className="text-base font-medium text-[var(--wv-text)]">{item.translation}</p>
-                  <p className="mt-0.5 text-xs text-[var(--wv-text-muted)]">{item.original}</p>
+                  <p className="break-words text-base font-medium text-[var(--wv-text)]">{item.translation}</p>
+                  <p className="mt-0.5 break-words text-xs text-[var(--wv-text-muted)]">{item.original}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {item.price && (

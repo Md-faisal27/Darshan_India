@@ -169,10 +169,10 @@ function AccountContent() {
     <AppShell>
       <div className="mx-auto max-w-2xl space-y-5">
         {/* Profile Hero Card */}
-        <section className="wv-monument-card wv-jali-bg relative overflow-hidden rounded-2xl p-6">
-          <div className="relative flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[var(--color-gold)] bg-[var(--color-sandstone)] text-lg font-bold tracking-tight text-[var(--color-maroon)]">
+        <section className="wv-monument-card wv-jali-bg relative overflow-hidden rounded-2xl p-4 sm:p-6">
+          <div className="relative flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-gold)] bg-[var(--color-sandstone)] text-base font-bold tracking-tight text-[var(--color-maroon)] sm:h-14 sm:w-14 sm:text-lg">
                 {getInitials(user?.display_name)}
               </div>
               <div className="min-w-0">
@@ -343,7 +343,7 @@ function AccountContent() {
 
         {/* Preferences Card */}
         {showSettingsCard && (
-          <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-5 shadow-sm sm:p-6">
+          <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-4 shadow-sm sm:p-6">
             <h2 className="text-base font-semibold text-[var(--wv-text)]">
               {isHi ? "पसंद" : "Preferences"}
             </h2>
@@ -382,7 +382,7 @@ function AccountContent() {
         )}
 
         {/* Report an Issue Card */}
-        <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-5 shadow-sm sm:p-6">
+        <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-4 shadow-sm sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-gold)]/55 bg-[var(--color-ivory)] text-[var(--color-maroon)]">
@@ -416,7 +416,7 @@ function AccountContent() {
 
         {/* Privacy & Data Card */}
         {showPrivacyCard && (
-          <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-5 shadow-sm sm:p-6">
+          <section className="rounded-3xl border border-[var(--wv-border)] bg-[var(--wv-surface)] p-4 shadow-sm sm:p-6">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--wv-success-bg)] text-[var(--wv-success)]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
@@ -521,7 +521,7 @@ function AccountContent() {
               </div>
             </div>
 
-            <div className="mt-5 flex justify-end gap-2">
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button
                 type="button"
                 disabled={reportBusy}

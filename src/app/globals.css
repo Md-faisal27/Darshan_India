@@ -53,6 +53,7 @@
     background-color: var(--wv-bg);
     color: var(--wv-text);
     font-size: 16px;
+    overflow-x: clip;
     scroll-behavior: smooth;
   }
 
@@ -62,7 +63,8 @@
     font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
     line-height: 1.6;
     min-height: 100vh;
-    overflow-x: hidden;
+    min-height: 100dvh;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -270,4 +272,12 @@
 /* Safe area padding for mobile PWAs */
 .safe-bottom {
   padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Prevent iOS Safari auto-zoom when focusing text inputs on phones */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea {
+    font-size: max(16px, 1em);
+  }
 }

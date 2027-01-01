@@ -227,7 +227,7 @@ export default function ExploreHomePage() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.05fr_0.95fr]">
         {/* Dominant Action Column */}
         <section className="space-y-5">
-          <div className="wv-card p-6">
+          <div className="wv-card p-4 sm:p-6">
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               {lang === "hi" ? "चलने के लिए तैयार?" : "Ready to walk?"}
             </h1>
@@ -247,27 +247,27 @@ export default function ExploreHomePage() {
             </Link>
 
             {/* Quick Tabs to Translate & Scan */}
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
               <Link
                 href="/app/translate"
-                className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)] text-sm font-medium transition hover:border-[var(--wv-accent)]"
+                className="flex min-h-[50px] items-center justify-center gap-1.5 rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)] px-2 text-xs font-medium transition hover:border-[var(--wv-accent)] sm:min-h-[52px] sm:gap-2 sm:text-sm"
               >
-                <Languages className="h-4 w-4 text-[var(--wv-accent)]" aria-hidden="true" />
-                <span>{tr("navTranslate")}</span>
+                <Languages className="h-4 w-4 shrink-0 text-[var(--wv-accent)]" aria-hidden="true" />
+                <span className="truncate">{tr("navTranslate")}</span>
               </Link>
               <Link
                 href="/app/scan"
-                className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)] text-sm font-medium transition hover:border-[var(--wv-accent)]"
+                className="flex min-h-[50px] items-center justify-center gap-1.5 rounded-2xl border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)] px-2 text-xs font-medium transition hover:border-[var(--wv-accent)] sm:min-h-[52px] sm:gap-2 sm:text-sm"
               >
-                <Camera className="h-4 w-4 text-[var(--wv-accent)]" aria-hidden="true" />
-                <span>{tr("navScan")}</span>
+                <Camera className="h-4 w-4 shrink-0 text-[var(--wv-accent)]" aria-hidden="true" />
+                <span className="truncate">{tr("navScan")}</span>
               </Link>
             </div>
           </div>
 
           {/* Location Switcher & GPS */}
-          <div className="wv-card-flat p-5">
-            <div className="flex items-center justify-between gap-2">
+          <div className="wv-card-flat p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="city-location-select"
                 className="flex items-center gap-1.5 text-sm font-semibold"
@@ -322,8 +322,8 @@ export default function ExploreHomePage() {
         </section>
 
         {/* Nearby Landmarks Column — only shown when a city is selected or GPS finds landmarks nearby */}
-        <section aria-labelledby="nearby-heading" className="wv-card-flat p-5">
-          <div className="flex items-center justify-between">
+        <section aria-labelledby="nearby-heading" className="wv-card-flat p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="nearby-heading" className="text-lg font-bold">
               {selectedCity
                 ? lang === "hi"
@@ -418,7 +418,7 @@ export default function ExploreHomePage() {
                       });
                       router.push(`/app/guide?landmark=${lm.id}`);
                     }}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)]/70 p-3.5 text-left transition hover:border-[var(--wv-accent)]"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)]/70 p-3 text-left transition hover:border-[var(--wv-accent)] sm:p-3.5"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">

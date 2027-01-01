@@ -50,7 +50,7 @@ export function BrandLogo({ size = 40 }: { size?: number }) {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="wv-card w-full max-w-md space-y-4 bg-[var(--color-ivory)] p-5 text-center"
+              className="wv-card max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto bg-[var(--color-ivory)] p-4 text-center sm:p-5"
             >
               <div className="flex items-center justify-between">
                 <BrandWordmark className="text-sm text-[var(--color-maroon)]" />
@@ -73,7 +73,7 @@ export function BrandLogo({ size = 40 }: { size?: number }) {
                 />
               </div>
 
-              <div className="flex items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
                   href="/icons/darshan-logo.jpg"
                   download="darshan-logo.jpg"

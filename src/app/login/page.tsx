@@ -148,7 +148,7 @@ function LoginContent() {
 
       <main
         id="main-content"
-        className="relative flex min-h-[calc(100vh-73px)] items-center justify-center overflow-hidden px-4 py-10 sm:px-6"
+        className="relative flex min-h-[calc(100dvh-65px)] items-center justify-center overflow-x-clip px-3.5 py-8 sm:px-6 sm:py-10"
       >
         {/* Delicate temple-arch & mandala background motif */}
         <ArchBackdrop className="absolute top-1/2 left-1/2 h-[560px] w-[780px] -translate-x-1/2 -translate-y-1/2 text-[var(--color-gold)] opacity-[0.18]" />
@@ -170,7 +170,7 @@ function LoginContent() {
           </aside>
 
           {/* Right Form Panel */}
-          <section className="flex flex-col justify-center bg-[var(--color-ivory)] p-7 sm:p-10">
+          <section className="flex flex-col justify-center bg-[var(--color-ivory)] p-5 sm:p-10">
             {/* Compact brand header on mobile */}
             <div className="mb-5 flex flex-col items-center md:hidden">
               <BrandLogo size={54} />
@@ -178,7 +178,7 @@ function LoginContent() {
             </div>
 
             <div className="text-center">
-              <h1 className="text-4xl font-semibold tracking-tight text-[var(--color-maroon)]">
+              <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-maroon)] sm:text-4xl">
                 {mode === "signup" ? "Create account" : "Sign in"}
               </h1>
               <HeritageDivider className="mx-auto mt-3 max-w-[140px]" />
@@ -195,7 +195,7 @@ function LoginContent() {
                 role="tab"
                 aria-selected={mode === "signin"}
                 onClick={() => switchMode("signin")}
-                className={`min-h-[40px] rounded-full text-sm font-medium transition ${
+                className={`min-h-[40px] rounded-full px-2 text-xs font-medium whitespace-nowrap transition sm:text-sm ${
                   mode === "signin"
                     ? "bg-[var(--color-maroon)] text-[var(--color-ivory)] shadow-[var(--shadow-soft)]"
                     : "text-[var(--color-espresso-muted)] hover:text-[var(--color-maroon)]"
@@ -208,7 +208,7 @@ function LoginContent() {
                 role="tab"
                 aria-selected={mode === "signup"}
                 onClick={() => switchMode("signup")}
-                className={`min-h-[40px] rounded-full text-sm font-medium transition ${
+                className={`min-h-[40px] rounded-full px-2 text-xs font-medium whitespace-nowrap transition sm:text-sm ${
                   mode === "signup"
                     ? "bg-[var(--color-maroon)] text-[var(--color-ivory)] shadow-[var(--shadow-soft)]"
                     : "text-[var(--color-espresso-muted)] hover:text-[var(--color-maroon)]"

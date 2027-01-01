@@ -391,7 +391,7 @@ function ConciergeContent() {
 
       <div className="mx-auto flex max-w-2xl flex-col gap-5">
         {/* Top Controls Row */}
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex min-w-0 items-center gap-1.5 text-sm">
             <MapPin className="h-4 w-4 shrink-0 text-[var(--wv-accent)]" aria-hidden="true" />
             <span className="truncate font-medium text-[var(--wv-text)]">
@@ -502,17 +502,17 @@ function ConciergeContent() {
 
         {/* Now Playing Card */}
         {nowPlaying ? (
-          <section aria-label="Now playing narration" className="wv-card p-5">
+          <section aria-label="Now playing narration" className="wv-card p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--wv-accent)]">
                   Now Playing · {nowPlaying.duration_s}s story
                 </p>
-                <h2 className="mt-0.5 text-lg font-bold text-[var(--wv-text)]">
+                <h2 className="mt-0.5 break-words text-lg font-bold text-[var(--wv-text)]">
                   {nowPlaying.title}
                 </h2>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -553,7 +553,7 @@ function ConciergeContent() {
           !offerBanner &&
           activeLandmark && (
             <div className="wv-card-flat flex flex-wrap items-center justify-between gap-3 p-4">
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-semibold">
                   {lang === "hi" ? activeLandmark.name_hi : activeLandmark.name}
                 </p>
@@ -605,7 +605,7 @@ function ConciergeContent() {
                     key={p}
                     type="button"
                     onClick={() => void askQuestion(p, "text")}
-                    className="rounded-full border border-[var(--wv-border)] bg-[var(--wv-surface)] px-3 py-1.5 text-xs text-[var(--wv-text)] transition hover:border-[var(--wv-accent)]"
+                    className="max-w-full break-words rounded-full border border-[var(--wv-border)] bg-[var(--wv-surface)] px-3 py-1.5 text-left text-xs text-[var(--wv-text)] transition hover:border-[var(--wv-accent)]"
                   >
                     {p}
                   </button>
@@ -617,13 +617,13 @@ function ConciergeContent() {
           {entries.map((entry) => (
             <div
               key={entry.id}
-              className={`rounded-2xl p-4 ${
+              className={`rounded-2xl p-3.5 sm:p-4 ${
                 entry.role === "user"
-                  ? "ml-8 bg-[var(--wv-primary)] text-[var(--wv-primary-fg)]"
-                  : "wv-card-flat mr-4"
+                  ? "ml-4 bg-[var(--wv-primary)] text-[var(--wv-primary-fg)] sm:ml-8"
+                  : "wv-card-flat mr-2 sm:mr-4"
               }`}
             >
-              <p className="wv-transcript">{entry.text}</p>
+              <p className="wv-transcript break-words">{entry.text}</p>
 
               {entry.role === "assistant" && (
                 <div className="mt-3 space-y-2.5">
@@ -692,7 +692,7 @@ function ConciergeContent() {
         </section>
 
         {/* Bottom Thumb Action Zone (in normal flow so it never overlaps transcript or chips) */}
-        <section className="wv-card p-5 text-center">
+        <section className="wv-card p-4 text-center sm:p-5">
           <p className="mb-3 text-xs font-medium text-[var(--wv-text-muted)]">
             {micState === "listening"
               ? interimText || tr("listening")
@@ -721,7 +721,7 @@ function ConciergeContent() {
               onChange={(e) => setQuestionInput(e.target.value)}
               placeholder={tr("askPlaceholder")}
               aria-label="Ask a text question"
-              className="min-h-[44px] flex-1 rounded-full border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)] px-4 text-sm text-[var(--wv-text)]"
+              className="min-h-[44px] min-w-0 flex-1 rounded-full border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)] px-4 text-sm text-[var(--wv-text)]"
             />
             <button
               type="submit"
@@ -741,9 +741,12 @@ function ConciergeContent() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="report-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2B2118]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#2B2118]/50 p-4"
         >
-          <form onSubmit={(e) => void submitReport(e)} className="wv-card w-full max-w-md p-6">
+          <form
+            onSubmit={(e) => void submitReport(e)}
+            className="wv-card my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto p-5 sm:p-6"
+          >
             <div className="flex items-start justify-between">
               <h2 id="report-title" className="text-lg font-bold">
                 {tr("reportWrongFact")}
