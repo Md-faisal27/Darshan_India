@@ -36,26 +36,28 @@ export default function PartnersPage() {
         />
 
         <div className="mx-auto max-w-[1120px] space-y-8 px-4 pb-16 sm:px-6">
-          <div className="flex flex-wrap justify-center gap-2">
-            {(["all", "client", "partner", "alliance"] as const).map((k) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setFilter(k)}
-                className={`min-h-[38px] rounded-full border px-4 text-xs font-medium capitalize transition ${
-                  filter === k
-                    ? "border-[var(--color-maroon)] bg-[var(--color-maroon)] text-[var(--color-ivory)]"
-                    : "border-[var(--color-gold)]/55 bg-[var(--color-sandstone)] text-[var(--color-espresso)]"
-                }`}
-              >
-                {k === "all" ? "All Collaborators" : `${k}s`}
-              </button>
-            ))}
-          </div>
+          {partnerData.partners.length > 0 && (
+            <div className="flex flex-wrap justify-center gap-2">
+              {(["all", "client", "partner", "alliance"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setFilter(k)}
+                  className={`min-h-[38px] rounded-full border px-4 text-xs font-medium capitalize transition ${
+                    filter === k
+                      ? "border-[var(--color-maroon)] bg-[var(--color-maroon)] text-[var(--color-ivory)]"
+                      : "border-[var(--color-gold)]/55 bg-[var(--color-sandstone)] text-[var(--color-espresso)]"
+                  }`}
+                >
+                  {k === "all" ? "All Collaborators" : `${k}s`}
+                </button>
+              ))}
+            </div>
+          )}
 
           {visible.length === 0 ? (
             <p className="wv-card-flat p-8 text-center text-sm text-[var(--color-espresso-muted)]">
-              No organizations published in this category yet.
+              No clients or partners listed yet.
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

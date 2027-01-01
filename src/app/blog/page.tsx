@@ -53,42 +53,46 @@ export default function BlogPage() {
 
         <div className="mx-auto max-w-[1120px] space-y-8 px-4 pb-16 sm:px-6">
           {/* Search & Category Filters */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategory(cat)}
-                  className={`min-h-[38px] rounded-full border px-3.5 text-xs font-medium transition ${
-                    category === cat
-                      ? "border-[var(--color-maroon)] bg-[var(--color-maroon)] text-[var(--color-ivory)]"
-                      : "border-[var(--color-gold)]/55 bg-[var(--color-sandstone)] text-[var(--color-espresso)]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+          {blogData.posts.length > 0 && (
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`min-h-[38px] rounded-full border px-3.5 text-xs font-medium transition ${
+                      category === cat
+                        ? "border-[var(--color-maroon)] bg-[var(--color-maroon)] text-[var(--color-ivory)]"
+                        : "border-[var(--color-gold)]/55 bg-[var(--color-sandstone)] text-[var(--color-espresso)]"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+              <div className="relative w-full sm:max-w-xs">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-gold)]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search articles…"
+                  aria-label="Search blog articles"
+                  className="min-h-[42px] w-full rounded-full border border-[var(--color-gold)]/55 bg-[var(--color-sandstone)]/60 pr-4 pl-10 text-sm text-[var(--color-espresso)] placeholder:text-[var(--color-espresso-muted)]/60"
+                />
+              </div>
             </div>
-            <div className="relative w-full sm:max-w-xs">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-gold)]"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search articles…"
-                aria-label="Search blog articles"
-                className="min-h-[42px] w-full rounded-full border border-[var(--color-gold)]/55 bg-[var(--color-sandstone)]/60 pr-4 pl-10 text-sm text-[var(--color-espresso)] placeholder:text-[var(--color-espresso-muted)]/60"
-              />
-            </div>
-          </div>
+          )}
 
           {visible.length === 0 ? (
             <p className="wv-card-flat p-8 text-center text-sm text-[var(--color-espresso-muted)]">
-              No articles match your search.
+              {blogData.posts.length === 0
+                ? "No articles published yet."
+                : "No articles match your search."}
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

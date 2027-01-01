@@ -44,7 +44,6 @@ export function Footer({ showAdmin = false }: { showAdmin?: boolean }) {
               <li><Link href="/about" className="hover:text-[var(--color-ivory)] hover:underline underline-offset-4">About Us</Link></li>
               <li><Link href="/careers" className="hover:text-[var(--color-ivory)] hover:underline underline-offset-4">Careers</Link></li>
               <li><Link href="/partners" className="hover:text-[var(--color-ivory)] hover:underline underline-offset-4">Clients &amp; Partners</Link></li>
-              <li><Link href="/testimonials" className="hover:text-[var(--color-ivory)] hover:underline underline-offset-4">Testimonials</Link></li>
             </ul>
           </div>
 

@@ -413,7 +413,6 @@ export function SitePagesEditor({
               ["blog_hero_title", "blog_hero_subtitle", "Blog / Insights"],
               ["careers_hero_title", "careers_hero_subtitle", "Careers"],
               ["partners_hero_title", "partners_hero_subtitle", "Clients & Partners"],
-              ["testimonials_hero_title", "testimonials_hero_subtitle", "Testimonials / Reviews"],
               ["faqs_hero_title", "faqs_hero_subtitle", "FAQs"],
             ] as const
           ).map(([titleKey, subKey, label]) => (

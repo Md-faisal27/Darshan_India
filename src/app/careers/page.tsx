@@ -110,29 +110,36 @@ export default function CareersPage() {
             </section>
           )}
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {(["all", "full-time", "internship", "part-time", "contract"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTypeFilter(t)}
-                className={`min-h-[38px] rounded-full border px-4 text-xs font-medium capitalize transition ${
-                  typeFilter === t
-                    ? "border-[var(--color-maroon)] bg-[var(--color-maroon)] text-[var(--color-ivory)]"
-                    : "border-[var(--color-gold)]/55 bg-[var(--color-sandstone)] text-[var(--color-espresso)]"
-                }`}
-              >
-                {t === "all" ? `All Roles (${careersData.openings.length})` : t}
-              </button>
-            ))}
-          </div>
+          {/* Filter Pills (only when openings exist) */}
+          {careersData.openings.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {(["all", "full-time", "internship", "part-time", "contract"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTypeFilter(t)}
+                  className={`min-h-[38px] rounded-full border px-4 text-xs font-medium capitalize transition ${
+                    typeFilter === t
+                      ? "border-[var(--color-maroon)] bg-[var(--color-maroon)] text-[var(--color-ivory)]"
+                      : "border-[var(--color-gold)]/55 bg-[var(--color-sandstone)] text-[var(--color-espresso)]"
+                  }`}
+                >
+                  {t === "all" ? `All Roles (${careersData.openings.length})` : t}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Openings List */}
           {visible.length === 0 ? (
-            <p className="wv-card-flat p-8 text-center text-sm text-[var(--color-espresso-muted)]">
-              No openings in this category right now. Check back soon or reach out via Contact Us.
-            </p>
+            <div className="wv-card-flat p-8 text-center">
+              <p className="text-base font-medium text-[var(--color-espresso)]">
+                No open positions right now.
+              </p>
+              <p className="mt-1.5 text-sm text-[var(--color-espresso-muted)]">
+                Check back later or reach out through Contact Us.
+              </p>
+            </div>
           ) : (
             <div className="space-y-5">
               {visible.map((job) => (

@@ -13,7 +13,6 @@ export { BrandLogo as WayVoiceMark, BrandWordmark };
 const COMPANY_LINKS = [
   { href: "/careers", label: "Careers" },
   { href: "/partners", label: "Clients & Partners" },
-  { href: "/testimonials", label: "Testimonials" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact", label: "Contact Us" },
   { href: "/legal", label: "Privacy & Terms" },

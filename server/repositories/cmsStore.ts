@@ -88,22 +88,22 @@ export async function seedCmsMongoIfNeeded(): Promise<void> {
   if (!existingContent) {
     await SiteContentModel.create(DEFAULT_SITE_CONTENT);
   }
-  if ((await ServiceItemModel.countDocuments()) === 0) {
+  if (DEFAULT_SERVICES.length > 0 && (await ServiceItemModel.countDocuments()) === 0) {
     await ServiceItemModel.insertMany(DEFAULT_SERVICES);
   }
-  if ((await BlogPostModel.countDocuments()) === 0) {
+  if (DEFAULT_BLOG_POSTS.length > 0 && (await BlogPostModel.countDocuments()) === 0) {
     await BlogPostModel.insertMany(DEFAULT_BLOG_POSTS);
   }
-  if ((await CareerOpeningModel.countDocuments()) === 0) {
+  if (DEFAULT_CAREERS.length > 0 && (await CareerOpeningModel.countDocuments()) === 0) {
     await CareerOpeningModel.insertMany(DEFAULT_CAREERS);
   }
-  if ((await PartnerItemModel.countDocuments()) === 0) {
+  if (DEFAULT_PARTNERS.length > 0 && (await PartnerItemModel.countDocuments()) === 0) {
     await PartnerItemModel.insertMany(DEFAULT_PARTNERS);
   }
-  if ((await TestimonialModel.countDocuments()) === 0) {
+  if (DEFAULT_TESTIMONIALS.length > 0 && (await TestimonialModel.countDocuments()) === 0) {
     await TestimonialModel.insertMany(DEFAULT_TESTIMONIALS);
   }
-  if ((await FaqItemModel.countDocuments()) === 0) {
+  if (DEFAULT_FAQS.length > 0 && (await FaqItemModel.countDocuments()) === 0) {
     await FaqItemModel.insertMany(DEFAULT_FAQS);
   }
 }

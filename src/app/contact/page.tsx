@@ -64,6 +64,13 @@ export default function ContactPage() {
   const socialEntries = Object.entries(site.social_links || {}).filter(
     ([, url]) => Boolean(url && isSafeHttpOrRelativeUrl(url))
   );
+  const hasContactDetails = Boolean(
+    site.contact_email ||
+      site.contact_phone ||
+      site.contact_address ||
+      site.contact_hours ||
+      socialEntries.length > 0
+  );
 
   return (
     <div className="min-h-screen bg-[var(--color-ivory)] text-[var(--color-espresso)]">
@@ -75,75 +82,83 @@ export default function ContactPage() {
           subtitle={site.contact_hero_subtitle}
         />
 
-        <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-6 px-4 pb-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* Contact Details */}
-          <aside className="space-y-4">
-            <div className="wv-monument-card wv-jali-bg rounded-2xl p-6 sm:p-7">
-              <h2 className="text-2xl font-semibold">Support &amp; Office</h2>
-              <div className="mt-5 space-y-4 text-sm text-[var(--color-sandstone)]">
-                {site.contact_email && (
-                  <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
-                    <a href={`mailto:${site.contact_email}`} className="break-all hover:text-[var(--color-ivory)] hover:underline">
-                      {site.contact_email}
-                    </a>
+        <div
+          className={`mx-auto grid grid-cols-1 gap-6 px-4 pb-16 sm:px-6 ${
+            hasContactDetails ? "max-w-[1120px] lg:grid-cols-[0.9fr_1.1fr]" : "max-w-2xl"
+          }`}
+        >
+          {/* Contact Details (shown when filled in via Admin CMS) */}
+          {hasContactDetails && (
+            <aside className="space-y-4">
+              {(site.contact_email || site.contact_phone || site.contact_address || site.contact_hours) && (
+                <div className="wv-monument-card wv-jali-bg rounded-2xl p-6 sm:p-7">
+                  <h2 className="text-2xl font-semibold">Support &amp; Office</h2>
+                  <div className="mt-5 space-y-4 text-sm text-[var(--color-sandstone)]">
+                    {site.contact_email && (
+                      <div className="flex items-start gap-3">
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
+                        <a href={`mailto:${site.contact_email}`} className="break-all hover:text-[var(--color-ivory)] hover:underline">
+                          {site.contact_email}
+                        </a>
+                      </div>
+                    )}
+                    {site.contact_phone && (
+                      <div className="flex items-start gap-3">
+                        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
+                        <span>{site.contact_phone}</span>
+                      </div>
+                    )}
+                    {site.contact_address && (
+                      <div className="flex items-start gap-3">
+                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
+                        <span>{site.contact_address}</span>
+                      </div>
+                    )}
+                    {site.contact_hours && (
+                      <div className="flex items-start gap-3">
+                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
+                        <span>{site.contact_hours}</span>
+                      </div>
+                    )}
                   </div>
-                )}
-                {site.contact_phone && (
-                  <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
-                    <span>{site.contact_phone}</span>
-                  </div>
-                )}
-                {site.contact_address && (
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
-                    <span>{site.contact_address}</span>
-                  </div>
-                )}
-                {site.contact_hours && (
-                  <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
-                    <span>{site.contact_hours}</span>
-                  </div>
-                )}
-              </div>
 
-              {site.contact_map_url && isSafeHttpOrRelativeUrl(site.contact_map_url) && (
-                <a
-                  href={site.contact_map_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--color-gold)] px-4 text-xs font-medium text-[var(--color-ivory)] transition hover:bg-[var(--color-ivory)]/15"
-                >
-                  <span>View on Google Maps</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
-            </div>
-
-            {socialEntries.length > 0 && (
-              <div className="wv-card-flat p-5">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-teal)]">
-                  Connect Online
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {socialEntries.map(([label, url]) => (
+                  {site.contact_map_url && isSafeHttpOrRelativeUrl(site.contact_map_url) && (
                     <a
-                      key={label}
-                      href={url}
+                      href={site.contact_map_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="wv-btn-secondary inline-flex min-h-[36px] items-center gap-1.5 px-3.5 text-xs capitalize"
+                      className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--color-gold)] px-4 text-xs font-medium text-[var(--color-ivory)] transition hover:bg-[var(--color-ivory)]/15"
                     >
-                      <span>{label}</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      <span>View on Google Maps</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  ))}
+                  )}
                 </div>
-              </div>
-            )}
-          </aside>
+              )}
+
+              {socialEntries.length > 0 && (
+                <div className="wv-card-flat p-5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-teal)]">
+                    Connect Online
+                  </h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {socialEntries.map(([label, url]) => (
+                      <a
+                        key={label}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="wv-btn-secondary inline-flex min-h-[36px] items-center gap-1.5 px-3.5 text-xs capitalize"
+                      >
+                        <span>{label}</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
+          )}
 
           {/* Enquiry Form */}
           <section className="wv-card p-5 sm:p-8">

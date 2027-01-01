@@ -11,7 +11,6 @@ import {
   Inbox,
   Layers,
   Loader2,
-  MessageSquareQuote,
   Pencil,
   Plus,
   Trash2,
@@ -35,7 +34,6 @@ import type {
   PartnerItem,
   ServiceItem,
   SiteContent,
-  TestimonialItem,
 } from "@/types/cms";
 import { SitePagesEditor } from "./SitePagesEditor";
 
@@ -47,11 +45,10 @@ type CmsSubTab =
   | "applications"
   | "enquiries"
   | "partners"
-  | "testimonials"
   | "faqs"
   | "media";
 
-type EditableResource = "services" | "blog" | "careers" | "partners" | "testimonials" | "faqs";
+type EditableResource = "services" | "blog" | "careers" | "partners" | "faqs";
 
 const INPUT_CLS =
   "mt-1 min-h-[40px] w-full rounded-xl border border-[var(--wv-border)] bg-[var(--wv-surface-elevated)] px-3 text-sm text-[var(--wv-text)]";
@@ -79,7 +76,6 @@ export function SiteCmsPanel({
   const [applications, setApplications] = useState<JobApplication[]>([]);
   const [enquiries, setEnquiries] = useState<ContactEnquiry[]>([]);
   const [partners, setPartners] = useState<PartnerItem[]>([]);
-  const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
   const [faqs, setFaqs] = useState<FaqItem[]>([]);
   const [media, setMedia] = useState<MediaAssetSummary[]>([]);
 
@@ -97,7 +93,7 @@ export function SiteCmsPanel({
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [ov, sc, sv, bl, cr, ap, eq, pt, ts, fq, md] = await Promise.all([
+      const [ov, sc, sv, bl, cr, ap, eq, pt, fq, md] = await Promise.all([
         apiFetch<{ counts: CmsOverviewCounts }>("/api/v1/admin/cms/overview"),
         apiFetch<{ site_content: SiteContent }>("/api/v1/admin/cms/site-content"),
         apiFetch<{ services: ServiceItem[] }>("/api/v1/admin/cms/services"),
@@ -106,7 +102,6 @@ export function SiteCmsPanel({
         apiFetch<{ applications: JobApplication[] }>("/api/v1/admin/cms/applications"),
         apiFetch<{ enquiries: ContactEnquiry[] }>("/api/v1/admin/cms/enquiries"),
         apiFetch<{ partners: PartnerItem[] }>("/api/v1/admin/cms/partners"),
-        apiFetch<{ testimonials: TestimonialItem[] }>("/api/v1/admin/cms/testimonials"),
         apiFetch<{ faqs: FaqItem[] }>("/api/v1/admin/cms/faqs"),
         apiFetch<{ media: MediaAssetSummary[] }>("/api/v1/admin/cms/media"),
       ]);
@@ -118,7 +113,6 @@ export function SiteCmsPanel({
       setApplications(ap.applications);
       setEnquiries(eq.enquiries);
       setPartners(pt.partners);
-      setTestimonials(ts.testimonials);
       setFaqs(fq.faqs);
       setMedia(md.media);
     } catch (err) {
@@ -212,20 +206,6 @@ export function SiteCmsPanel({
         is_featured: Boolean(item?.is_featured),
         is_published: item?.is_published !== false,
       });
-    } else if (kind === "testimonials") {
-      setFormState({
-        author_name: String(item?.author_name ?? ""),
-        author_role: String(item?.author_role ?? "Traveler"),
-        company: String(item?.company ?? ""),
-        city: String(item?.city ?? ""),
-        rating: Number(item?.rating ?? 5),
-        story_title: String(item?.story_title ?? ""),
-        quote: String(item?.quote ?? ""),
-        avatar_url: String(item?.avatar_url ?? ""),
-        sort_order: Number(item?.sort_order ?? testimonials.length + 1),
-        is_featured: Boolean(item?.is_featured),
-        is_published: item?.is_published !== false,
-      });
     } else if (kind === "faqs") {
       setFormState({
         question: String(item?.question ?? ""),
@@ -297,21 +277,6 @@ export function SiteCmsPanel({
         logo_url: formState.logo_url,
         website_url: formState.website_url,
         description: formState.description,
-        sort_order: Number(formState.sort_order) || 1,
-        is_featured: Boolean(formState.is_featured),
-        is_published: Boolean(formState.is_published),
-      };
-    }
-    if (kind === "testimonials") {
-      return {
-        author_name: formState.author_name,
-        author_role: formState.author_role,
-        company: formState.company,
-        city: formState.city,
-        rating: Math.max(1, Math.min(5, Number(formState.rating) || 5)),
-        story_title: formState.story_title,
-        quote: formState.quote,
-        avatar_url: formState.avatar_url,
         sort_order: Number(formState.sort_order) || 1,
         is_featured: Boolean(formState.is_featured),
         is_published: Boolean(formState.is_published),
@@ -393,11 +358,6 @@ export function SiteCmsPanel({
       icon: Inbox,
     },
     { id: "partners", label: `Partners (${counts?.partners ?? partners.length})`, icon: Handshake },
-    {
-      id: "testimonials",
-      label: `Reviews (${counts?.testimonials ?? testimonials.length})`,
-      icon: MessageSquareQuote,
-    },
     { id: "faqs", label: `FAQs (${counts?.faqs ?? faqs.length})`, icon: HelpCircle },
     { id: "media", label: `Media (${counts?.media_assets ?? media.length})`, icon: ImageIcon },
   ];
@@ -728,45 +688,6 @@ export function SiteCmsPanel({
         </div>
       )}
 
-      {/* TESTIMONIALS */}
-      {subTab === "testimonials" && (
-        <div className="space-y-3">
-          <div className="flex justify-end">
-            <button type="button" onClick={() => openEditor("testimonials")} className="wv-btn-accent inline-flex items-center gap-1.5 px-4 text-xs">
-              <Plus className="h-4 w-4" aria-hidden="true" /> Add Review
-            </button>
-          </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {testimonials.map((t) => (
-              <div key={t.id} className="wv-card-flat flex flex-col justify-between gap-3 p-4">
-                <div>
-                  <div className="flex items-center gap-2 text-xs">
-                    {renderPublishBadge(t.is_published)}
-                    <span className="font-semibold text-[#B08D57]">{t.rating}/5 ★</span>
-                    <span className="text-[var(--wv-text-muted)]">{t.city}</span>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed">“{t.quote}”</p>
-                  <p className="mt-1.5 text-xs font-semibold text-[var(--color-maroon)]">{t.author_name} <span className="font-normal text-[var(--wv-text-muted)]">· {t.author_role}</span></p>
-                </div>
-                <div className="flex justify-end gap-2">
-                  <button type="button" onClick={() => openEditor("testimonials", t as unknown as Record<string, unknown>)} className="wv-btn-secondary inline-flex min-h-[34px] items-center px-3 text-xs">Edit</button>
-                  {isAdmin && (
-                    <button
-                      type="button"
-                      aria-label={`Delete review by ${t.author_name}`}
-                      onClick={() => setDeleteTarget({ endpoint: `/api/v1/admin/cms/testimonials/${t.id}`, label: t.author_name, refresh: loadAll })}
-                      className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[var(--wv-border)] text-[var(--color-maroon)]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* FAQS */}
       {subTab === "faqs" && (
         <div className="space-y-3">
@@ -982,22 +903,6 @@ export function SiteCmsPanel({
                 <div><label className={LABEL_CLS}>Website URL</label><input className={INPUT_CLS} value={String(formState.website_url ?? "")} onChange={(e) => setFormState((s) => ({ ...s, website_url: e.target.value }))} /></div>
               </div>
               <div><label className={LABEL_CLS}>Description</label><textarea rows={2} className={TEXTAREA_CLS} value={String(formState.description ?? "")} onChange={(e) => setFormState((s) => ({ ...s, description: e.target.value }))} /></div>
-            </>
-          )}
-
-          {editorKind === "testimonials" && (
-            <>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div><label className={LABEL_CLS}>Author Name *</label><input required className={INPUT_CLS} value={String(formState.author_name ?? "")} onChange={(e) => setFormState((s) => ({ ...s, author_name: e.target.value }))} /></div>
-                <div><label className={LABEL_CLS}>Role</label><input className={INPUT_CLS} value={String(formState.author_role ?? "")} onChange={(e) => setFormState((s) => ({ ...s, author_role: e.target.value }))} /></div>
-              </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div><label className={LABEL_CLS}>Company / Origin</label><input className={INPUT_CLS} value={String(formState.company ?? "")} onChange={(e) => setFormState((s) => ({ ...s, company: e.target.value }))} /></div>
-                <div><label className={LABEL_CLS}>City</label><input className={INPUT_CLS} value={String(formState.city ?? "")} onChange={(e) => setFormState((s) => ({ ...s, city: e.target.value }))} /></div>
-                <div><label className={LABEL_CLS}>Rating (1–5)</label><input type="number" min={1} max={5} className={INPUT_CLS} value={Number(formState.rating ?? 5)} onChange={(e) => setFormState((s) => ({ ...s, rating: Number(e.target.value) }))} /></div>
-              </div>
-              <div><label className={LABEL_CLS}>Headline (optional)</label><input className={INPUT_CLS} value={String(formState.story_title ?? "")} onChange={(e) => setFormState((s) => ({ ...s, story_title: e.target.value }))} /></div>
-              <div><label className={LABEL_CLS}>Quote *</label><textarea rows={3} required className={TEXTAREA_CLS} value={String(formState.quote ?? "")} onChange={(e) => setFormState((s) => ({ ...s, quote: e.target.value }))} /></div>
             </>
           )}
 

@@ -94,7 +94,9 @@ export const siteContentPatchSchema = z.object({
   faqs_hero_subtitle: z.string().trim().max(600).optional(),
   contact_hero_title: z.string().trim().min(1).max(160).optional(),
   contact_hero_subtitle: z.string().trim().max(600).optional(),
-  contact_email: z.string().trim().email("Enter a valid contact email.").optional(),
+  contact_email: z
+    .union([z.literal(""), z.string().trim().email("Enter a valid contact email.")])
+    .optional(),
   contact_phone: z.string().trim().max(60).optional(),
   contact_address: z.string().trim().max(500).optional(),
   contact_hours: z.string().trim().max(200).optional(),

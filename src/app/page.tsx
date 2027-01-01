@@ -13,14 +13,12 @@ import {
   ArrowRight,
   CheckCircle2,
   Sparkles,
-  Quote,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ArchBackdrop, HeritageDivider } from "@/components/HeritageMotifs";
 import { CmsMedia } from "@/components/cms/CmsMedia";
 import { FaqAccordion } from "@/components/cms/FaqAccordion";
-import { StarRating } from "@/components/cms/StarRating";
 import { useCmsJson } from "@/components/cms/useCmsData";
 import {
   DEFAULT_BLOG_POSTS,
@@ -444,41 +442,6 @@ export default function LandingPage() {
           </section>
         )}
 
-        {/* Testimonials Preview */}
-        {cms.testimonials.length > 0 && (
-          <section className="py-10" aria-labelledby="home-testimonials">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 id="home-testimonials" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                Traveler &amp; Partner Stories
-              </h2>
-              <Link href="/testimonials" className="text-sm font-semibold text-[var(--wv-primary-text)] hover:underline">
-                Read all reviews →
-              </Link>
-            </div>
-            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {cms.testimonials.slice(0, 3).map((t) => (
-                <article key={t.id} className="wv-card-flat flex flex-col justify-between p-5">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <StarRating rating={t.rating} />
-                      <Quote className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
-                    </div>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--wv-text)]">
-                      “{t.quote}”
-                    </p>
-                  </div>
-                  <div className="mt-4 border-t border-[var(--color-gold)]/30 pt-3">
-                    <p className="text-sm font-semibold text-[var(--color-maroon)]">{t.author_name}</p>
-                    <p className="text-xs text-[var(--wv-text-muted)]">
-                      {[t.author_role, t.company || t.city].filter(Boolean).join(" · ")}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* Pricing Teaser (when payments enabled) */}
         {PAYMENTS_ENABLED && (
           <section className="py-12" aria-labelledby="pricing-teaser">
@@ -550,7 +513,7 @@ export default function LandingPage() {
               href="/careers"
               className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-gold)] px-6 text-sm font-medium text-[var(--color-ivory)] transition hover:bg-[var(--color-ivory)]/15"
             >
-              View Careers ({cms.careers_count})
+              {cms.careers_count > 0 ? `View Careers (${cms.careers_count})` : "Careers"}
             </Link>
           </div>
         </section>
